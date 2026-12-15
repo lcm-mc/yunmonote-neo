@@ -1,5 +1,5 @@
 {
-    "app_name": "丢雷老某",
+    "app_name": "Yunmo Note",
     "window_title": "雲墨筆記 - Yunmo Note",
     "menus": {
         "file": "檔案 (&F)",
@@ -199,7 +199,7 @@
         "log": "日誌檔案 (*.log)",
         "dat": "DAT 檔案 (*.dat)",
         "text": "文字檔案 (*.txt)",
-        "docx": "文字文档 (*.doc *.docx *.docm *.dotx)",
+        "docx": "文字文檔 (*.doc *.docx *.docm *.dotx)",
         "python": "Python 檔案 (*.py)",
         "all_files": "所有檔案 (*)",
         "plugin_files": "插件檔案 (*.js *.mjs *.qss)",

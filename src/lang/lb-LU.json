@@ -228,7 +228,7 @@
         "log": "Log-Fichieren (*.log)",
         "dat": "DAT-Fichieren (*.dat)",
         "text": "Textfichieren (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-Dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python-Fichieren (*.py)",
         "all_files": "All Fichieren (*)",
         "plugin_files": "Plugin-Fichieren (*.js *.mjs *.qss)",

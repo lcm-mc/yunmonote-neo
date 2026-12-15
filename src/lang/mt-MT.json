@@ -228,7 +228,7 @@
         "log": "Fajls tal-Log (*.log)",
         "dat": "Fajls DAT (*.dat)",
         "text": "Fajls tat-Test (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Dokument Word (*.doc *.docx *.docm *.dotx)",
         "python": "Fajls Python (*.py)",
         "all_files": "Il-Fajls Kollha (*)",
         "plugin_files": "Fajls tal-Plugins (*.js *.mjs *.qss)",

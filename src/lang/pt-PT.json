@@ -228,7 +228,7 @@
         "log": "Ficheiros de registo (*.log)",
         "dat": "Ficheiros DAT (*.dat)",
         "text": "Ficheiros de texto (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Documento do Word (*.doc *.docx *.docm *.dotx)",
         "python": "Ficheiros Python (*.py)",
         "all_files": "Todos os ficheiros (*)",
         "plugin_files": "Ficheiros de plugin (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Novo ficheiro"

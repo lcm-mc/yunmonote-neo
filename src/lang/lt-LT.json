@@ -228,7 +228,7 @@
         "log": "Žurnalo failai (*.log)",
         "dat": "DAT failai (*.dat)",
         "text": "Tekstiniai failai (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokumentas (*.doc *.docx *.docm *.dotx)",
         "python": "Python failai (*.py)",
         "all_files": "Visi failai (*)",
         "plugin_files": "Papildinių failai (*.js *.mjs *.qss)",

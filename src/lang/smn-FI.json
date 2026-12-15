@@ -228,7 +228,7 @@
         "log": "Loggâ-tiätuvuárkkáh (*.log)",
         "dat": "DAT-tiätuvuárkkáh (*.dat)",
         "text": "Teevstâtiätuvuárkkáh (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python-tiätuvuárkkáh (*.py)",
         "all_files": "Puoh tiätuvuárkkáh (*)",
         "plugin_files": "Plugin-tiätuvuárkkáh (*.js *.mjs *.qss)",

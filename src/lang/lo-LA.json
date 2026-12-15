@@ -228,7 +228,7 @@
         "log": "ໄຟລ໌ບັນທຶກ (*.log)",
         "dat": "ໄຟລ໌ DAT (*.dat)",
         "text": "ໄຟລ໌ຂໍ້ຄວາມ (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "ເອກະສານ Word (*.doc *.docx *.docm *.dotx)",
         "python": "ໄຟລ໌ Python (*.py)",
         "all_files": "ທຸກໄຟລ໌ (*)",
         "plugin_files": "ໄຟລ໌ປລັກອິນ (*.js *.mjs *.qss)",

@@ -1,5 +1,5 @@
 {
-    "app_name": "Yunmo Note - Yunmo Note",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note - Yunmo Note",
     "menus": {
         "file": "Swzgiuj (&F)",
@@ -199,7 +199,7 @@
         "log": "Log swzgiuj (*.log)",
         "dat": "DAT swzgiuj (*.dat)",
         "text": "Saw swzgiuj (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word faenzgeiz (*.doc *.docx *.docm *.dotx)",
         "python": "Python swzgiuj (*.py)",
         "all_files": "Swzgiuj caez (*)",
         "plugin_files": "Buhgya swzgiuj (*.js *.mjs *.qss)",
@@ -220,7 +220,7 @@
         "language_changed_message": "Raeuh vah le. Aeu baezwnq yungh."
     },
     "app": {
-        "title": "Yunmo Note - Yunmo Note",
+        "title": "Yunmo Note",
         "app_name": "Yunmo Note"
     },
     "titles": {

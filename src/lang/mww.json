@@ -1,5 +1,5 @@
 {
-    "app_name": "Yunmo Note - Yunmo Note",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note - Yunmo Note",
     "menus": {
         "file": "Ntawv (&F)",
@@ -199,7 +199,7 @@
         "log": "Cov ntawv sau (*.log)",
         "dat": "DAT ntawv (*.dat)",
         "text": "Ntawv (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word ntaub ntawv (*.doc *.docx *.docm *.dotx)",
         "python": "Python ntawv (*.py)",
         "all_files": "Txhua ntawv (*)",
         "plugin_files": "Ntxiv cov ntawv (*.js *.mjs *.qss)",
@@ -220,7 +220,7 @@
         "language_changed_message": "Hloov lus lawm. Yuav kom zoo tag nrho, thov rov pib program."
     },
     "app": {
-        "title": "Yunmo Note - Yunmo Note",
+        "title": "Yunmo Note",
         "app_name": "Yunmo Note"
     },
     "titles": {

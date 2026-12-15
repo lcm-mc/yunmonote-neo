@@ -228,7 +228,7 @@
         "log": "ലോഗ് ഫയലുകൾ (*.log)",
         "dat": "DAT ഫയലുകൾ (*.dat)",
         "text": "ടെക്സ്റ്റ് ഫയലുകൾ (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word പ്രമാണം (*.doc *.docx *.docm *.dotx)",
         "python": "Python ഫയലുകൾ (*.py)",
         "all_files": "എല്ലാ ഫയലുകളും (*)",
         "plugin_files": "പ്ലഗിൻ ഫയലുകൾ (*.js *.mjs *.qss)",

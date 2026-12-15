@@ -228,7 +228,7 @@
         "log": "లాగ్ ఫైళ్లు (*.log)",
         "dat": "DAT ఫైళ్లు (*.dat)",
         "text": "టెక్స్ట్ ఫైళ్లు (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word పత్రం (*.doc *.docx *.docm *.dotx)",
         "python": "Python ఫైళ్లు (*.py)",
         "all_files": "అన్ని ఫైళ్లు (*)",
         "plugin_files": "ప్లగిన్ ఫైళ్లు (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "కొత్త ఫైల్"

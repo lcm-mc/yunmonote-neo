@@ -228,7 +228,7 @@
         "log": "Loggfiler (*.log)",
         "dat": "DAT-filer (*.dat)",
         "text": "Textfiler (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python-filer (*.py)",
         "all_files": "Alla filer (*)",
         "plugin_files": "Insticksprogramsfiler (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Ny fil"

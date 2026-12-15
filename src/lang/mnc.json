@@ -1,5 +1,5 @@
 {
-    "app_name": "Bi-i Daicing Gurun waha!!",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note - Yunmo Note",
     "menus": {
         "file": "Bithe (&F)",
@@ -199,7 +199,7 @@
         "log": "Šanggiyan bithe (*.log)",
         "dat": "DAT bithe (*.dat)",
         "text": "Bithe (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word ᠪᡳᡨᡥᡝ (*.doc *.docx *.docm *.dotx)",
         "python": "Python bithe (*.py)",
         "all_files": "Eiten bithe (*)",
         "plugin_files": "Nonggihe i bithe (*.js *.mjs *.qss)",
@@ -220,7 +220,7 @@
         "language_changed_message": "Gisun halabuha. Yargiyan ombi sere de yunmo Note be nonggi."
     },
     "app": {
-        "title": "Yunmo Note - Yunmo Note",
+        "title": "Yunmo Note",
         "app_name": "Yunmo Note"
     },
     "titles": {

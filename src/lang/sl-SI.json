@@ -228,7 +228,7 @@
         "log": "Dnevniške datoteke (*.log)",
         "dat": "DAT datoteke (*.dat)",
         "text": "Besedilne datoteke (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python datoteke (*.py)",
         "all_files": "Vse datoteke (*)",
         "plugin_files": "Datoteke vtičnikov (*.js *.mjs *.qss)",

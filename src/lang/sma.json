@@ -228,7 +228,7 @@
         "log": "Log‑daatoh (*.log)",
         "dat": "DAT‑daatoh (*.dat)",
         "text": "Tekst‑daatoh (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokumente (*.doc *.docx *.docm *.dotx)",
         "python": "Python‑daatoh (*.py)",
         "all_files": "Gïjse daatoh (*)",
         "plugin_files": "Plugïjne‑daatoh (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Njuoskie daatoge"

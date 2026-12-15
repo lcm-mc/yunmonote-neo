@@ -228,7 +228,7 @@
         "log": "Nā Faile Logi (*.log)",
         "dat": "Nā Faile DAT (*.dat)",
         "text": "Nā Faile Tusi (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word pepa (*.doc *.docx *.docm *.dotx)",
         "python": "Nā Faile Python (*.py)",
         "all_files": "Nā Faile Katoa (*)",
         "plugin_files": "Nā Faile Plugin (*.js *.mjs *.qss)",

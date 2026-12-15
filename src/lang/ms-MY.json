@@ -228,7 +228,7 @@
         "log": "Fail log (*.log)",
         "dat": "Fail DAT (*.dat)",
         "text": "Fail teks (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Dokumen Word (*.doc *.docx *.docm *.dotx)",
         "python": "Fail Python (*.py)",
         "all_files": "Semua fail (*)",
         "plugin_files": "Fail pemalam (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Fail baharu"

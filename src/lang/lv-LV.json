@@ -228,7 +228,7 @@
         "log": "Žurnāla faili (*.log)",
         "dat": "DAT faili (*.dat)",
         "text": "Teksta faili (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokuments (*.doc *.docx *.docm *.dotx)",
         "python": "Python faili (*.py)",
         "all_files": "Visi faili (*)",
         "plugin_files": "Spraudņu faili (*.js *.mjs *.qss)",

@@ -1,5 +1,5 @@
 {
-    "app_name": "二战后波兰领土向西移动200公里，搞得我老是找不到波兰",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Plik (&F)",
@@ -199,14 +199,14 @@
         "log": "Pliki dziennika (*.log)",
         "dat": "Pliki DAT (*.dat)",
         "text": "Pliki tekstowe (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Dokument Word (*.doc *.docx *.docm *.dotx)",
         "python": "Pliki Python (*.py)",
         "all_files": "Wszystkie pliki (*)",
         "plugin_files": "Pliki wtyczek (*.js *.mjs *.qss)",
         "javascript": "Pliki JavaScript (*.js *.mjs)",
         "qt_style": "Pliki stylów Qt (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "Pliki VBScript (*.vbs)",
+        "bat": "Pliki wsadowe (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Nowy plik",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js niedostępny; tylko podstawowe sprawdzenie nawiasów)",
         "js_may_pass": "Podstawowe sprawdzenie nawiasów języka JavaScript przeszło pomyślnie (Node.js nie jest zainstalowany, pełne sprawdzenie pominięto)",
         "md_unclosed_fence": "Ostrzeżenie Markdown: blok kodu rozpoczynający się w wierszu {line} nie został zamknięty",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "Błąd składni VBS: nieoczekiwany znak '{ch}' w wierszu {line}",
+        "vbs_unclosed_bracket": "Błąd składni VBS: '{ch}' nie zostało zamknięte (rozpoczęto w wierszu {line})",
+        "vbs_unclosed_struct": "Ostrzeżenie składni VBS: wykryto {count} niezamkniętych struktur {struct}",
+        "vbs_extra_struct": "Ostrzeżenie składni VBS: wykryto {count} nadmiarowych słów kluczowych zamykających {struct}",
+        "bat_bracket": "Błąd składni BAT: nieoczekiwany znak '{ch}' w wierszu {line}",
+        "bat_unclosed_bracket": "Błąd składni BAT: '{ch}' nie zostało zamknięte (rozpoczęto w wierszu {line})",
+        "bat_percent": "Ostrzeżenie składni BAT: niesparowany symbol % w wierszu {line}",
+        "zh_misspell": "Sugestia pisowni chińskiej: '{word}' w wierszu {line} może być literówką, powinno być '{correct}'",
+        "spell_hint": "Sugestia pisowni: „{word}” w wierszu {line} może być błędne, powinno być „{correct}”"
     },
     "system": {
         "apple_events_desc": "Yunmo Note wymaga dostępu do zdarzeń Apple Events, aby współdziałać z innymi aplikacjami",

@@ -228,7 +228,7 @@
         "log": "பதிவு கோப்புகள் (*.log)",
         "dat": "DAT கோப்புகள் (*.dat)",
         "text": "உரை கோப்புகள் (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word ஆவணம் (*.doc *.docx *.docm *.dotx)",
         "python": "Python கோப்புகள் (*.py)",
         "all_files": "அனைத்து கோப்புகள் (*)",
         "plugin_files": "செருகுநிரல் கோப்புகள் (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "புதிய கோப்பு"

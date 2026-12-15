@@ -228,7 +228,7 @@
         "log": "Kōnae rangitaki (*.log)",
         "dat": "Kōnae DAT (*.dat)",
         "text": "Kōnae kuputuhi (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word tuhinga (*.doc *.docx *.docm *.dotx)",
         "python": "Kōnae Python (*.py)",
         "all_files": "Ngā kōnae katoa (*)",
         "plugin_files": "Ngā kōnae pūmono (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Kōnae hōu"

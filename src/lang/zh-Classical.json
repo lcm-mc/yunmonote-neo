@@ -1,5 +1,5 @@
 {
-    "app_name": "时至丙午，岂复有操文言者哉？",
+    "app_name": "Yunmo Note",
     "window_title": "雲墨劄記 - Yunmo Note",
     "menus": {
         "file": "卷帙 (&F)",
@@ -199,7 +199,7 @@
         "log": "日誌卷帙 (*.log)",
         "dat": "DAT 卷帙 (*.dat)",
         "text": "文字卷帙 (*.txt)",
-        "docx": "文字文档 (*.doc *.docx *.docm *.dotx)",
+        "docx": "文字文檔 (*.doc *.docx *.docm *.dotx)",
         "python": "Python 卷帙 (*.py)",
         "all_files": "所有卷帙 (*)",
         "plugin_files": "插件卷帙 (*.js *.mjs *.qss)",

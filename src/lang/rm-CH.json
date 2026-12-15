@@ -228,7 +228,7 @@
         "log": "Datotecas da protocol (*.log)",
         "dat": "Datotecas DAT (*.dat)",
         "text": "Datotecas da text (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word document (*.doc *.docx *.docm *.dotx)",
         "python": "Datotecas Python (*.py)",
         "all_files": "Tut las datotecas (*)",
         "plugin_files": "Datotecas da plugin (*.js *.mjs *.qss)",

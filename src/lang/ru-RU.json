@@ -1,5 +1,5 @@
 {
-    "app_name": "Сука блядь",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Файл (&F)",
@@ -205,8 +205,8 @@
         "plugin_files": "Файлы плагинов (*.js *.mjs *.qss)",
         "javascript": "JavaScript файлы (*.js *.mjs)",
         "qt_style": "Файлы стилей Qt (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "Файлы VBScript (*.vbs)",
+        "bat": "Пакетные файлы (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Новый файл",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js недоступен; только базовая проверка скобок)",
         "js_may_pass": "Базовая проверка скобок JavaScript пройдена (Node.js не установлен, полная проверка пропущена)",
         "md_unclosed_fence": "Предупреждение Markdown: блок кода, начинающийся на строке {line}, не закрыт",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "Синтаксическая ошибка VBS: неожиданный '{ch}' в строке {line}",
+        "vbs_unclosed_bracket": "Синтаксическая ошибка VBS: '{ch}' не закрыт (начат в строке {line})",
+        "vbs_unclosed_struct": "Предупреждение синтаксиса VBS: обнаружено {count} незакрытых структур {struct}",
+        "vbs_extra_struct": "Предупреждение синтаксиса VBS: обнаружено {count} лишних закрывающих ключевых слов {struct}",
+        "bat_bracket": "Синтаксическая ошибка BAT: неожиданный '{ch}' в строке {line}",
+        "bat_unclosed_bracket": "Синтаксическая ошибка BAT: '{ch}' не закрыт (начат в строке {line})",
+        "bat_percent": "Предупреждение синтаксиса BAT: непарный символ % в строке {line}",
+        "zh_misspell": "Подсказка правописания китайского: '{word}' в строке {line}, возможно, опечатка; должно быть '{correct}'",
+        "spell_hint": "Подсказка правописания: «{word}» в строке {line}, возможно, неверно; должно быть «{correct}»"
     },
     "system": {
         "apple_events_desc": "Облачным Чернильным Заметкам требуется доступ к Apple Events для взаимодействия с другими приложениями",

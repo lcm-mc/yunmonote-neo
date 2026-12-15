@@ -5,7 +5,7 @@
         "file": "Datoteka (&F)",
         "edit": "Uređivanje (&E)",
         "find": "Pretraga (&F)",
-        "format": "Format (&M)",
+        "format": "Формат (&M)",
         "preview": "Pregled (&V)",
         "system": "Sistem (&S)",
         "theme": "Tema (&T)",
@@ -36,7 +36,7 @@
         "replace": "Zamena (&R)"
     },
     "format_menu": {
-        "font": "Font (&F)",
+        "font": "Фонт (&F)",
         "syntax_check": "Provera sintakse (&C)"
     },
     "preview_menu": {
@@ -54,7 +54,7 @@
     },
     "settings": {
         "section_theme": "Izgled i tema",
-        "section_font": "Font",
+        "section_font": "Фонт",
         "section_plugin": "Dodaci",
         "section_assoc": "Podrazumevani način otvaranja",
         "section_language": "Jezik",
@@ -103,7 +103,7 @@
     },
     "status_bar": {
         "ready": "Spremno",
-        "format": "Format",
+        "format": "Формат",
         "line_col": "Red: {line}, kolona: {col}",
         "opened": "Otvoreno: {path}",
         "saved": "Sačuvano: {path}",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Nova datoteka"

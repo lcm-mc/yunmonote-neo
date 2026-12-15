@@ -228,7 +228,7 @@
         "log": "Ngaahi Faile Logi (*.log)",
         "dat": "Ngaahi Faile DAT (*.dat)",
         "text": "Ngaahi Faile Tohinima (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word tohi (*.doc *.docx *.docm *.dotx)",
         "python": "Ngaahi Faile Python (*.py)",
         "all_files": "Ngaahi Faile Kotoa (*)",
         "plugin_files": "Ngaahi Faile Plugin (*.js *.mjs *.qss)",

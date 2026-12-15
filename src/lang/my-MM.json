@@ -228,7 +228,7 @@
         "log": "မှတ်တမ်းဖိုင်များ (*.log)",
         "dat": "DAT ဖိုင်များ (*.dat)",
         "text": "စာသားဖိုင်များ (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word စာရွက်စာတမ်း (*.doc *.docx *.docm *.dotx)",
         "python": "Python ဖိုင်များ (*.py)",
         "all_files": "ဖိုင်အားလုံး (*)",
         "plugin_files": "ပလပ်အင်းဖိုင်များ (*.js *.mjs *.qss)",

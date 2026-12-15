@@ -228,7 +228,7 @@
         "log": "Faila Log (*.log)",
         "dat": "Faila DAT (*.dat)",
         "text": "Faila tusitusi (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word pepa (*.doc *.docx *.docm *.dotx)",
         "python": "Faila Python (*.py)",
         "all_files": "Faila uma (*)",
         "plugin_files": "Faila polokalama faaopoopo (*.js *.mjs *.qss)",
@@ -250,7 +250,7 @@
     },
     "app": {
         "title": "Yunmo Note",
-        "app_name": "yunmonote"
+        "app_name": "Yunmo Note"
     },
     "titles": {
         "new_file": "Faila fou"
