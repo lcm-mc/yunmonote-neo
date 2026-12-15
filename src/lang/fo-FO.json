@@ -228,7 +228,7 @@
         "log": "Logg-fílur (*.log)",
         "dat": "DAT-fílur (*.dat)",
         "text": "Tekst-fílur (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word skjal (*.doc *.docx *.docm *.dotx)",
         "python": "Python-fílur (*.py)",
         "all_files": "Allar fílur (*)",
         "plugin_files": "Viðbótarfílur (*.js *.mjs *.qss)",

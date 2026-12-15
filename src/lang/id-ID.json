@@ -228,7 +228,7 @@
         "log": "Berkas log (*.log)",
         "dat": "Berkas DAT (*.dat)",
         "text": "Berkas teks (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Dokumen Word (*.doc *.docx *.docm *.dotx)",
         "python": "Berkas Python (*.py)",
         "all_files": "Semua berkas (*)",
         "plugin_files": "Berkas pengaya (*.js *.mjs *.qss)",

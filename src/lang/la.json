@@ -1,5 +1,5 @@
 {
-    "app_name": "Nunc est bibendum.",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Nota - Yunmo Note",
     "menus": {
         "file": "Fasciculus (&F)",
@@ -199,7 +199,7 @@
         "log": "Tabulae errorum (*.log)",
         "dat": "DAT (*.dat)",
         "text": "Textus (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Documentum Word (*.doc *.docx *.docm *.dotx)",
         "python": "Python (*.py)",
         "all_files": "Omnes fasciculi (*)",
         "plugin_files": "Fasciculi modulorum (*.js *.mjs *.qss)",

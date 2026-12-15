@@ -228,7 +228,7 @@
         "log": "લૉગ ફાઇલો (*.log)",
         "dat": "DAT ફાઇલો (*.dat)",
         "text": "ટેક્સ્ટ ફાઇલો (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word દસ્તાવેજ (*.doc *.docx *.docm *.dotx)",
         "python": "Python ફાઇલો (*.py)",
         "all_files": "બધી ફાઇલો (*)",
         "plugin_files": "પ્લગઇન ફાઇલો (*.js *.mjs *.qss)",

@@ -228,7 +228,7 @@
         "log": "Zapisnik (*.log)",
         "dat": "DAT datoteka (*.dat)",
         "text": "Tekstualna datoteka (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python datoteka (*.py)",
         "all_files": "Sve datoteke (*)",
         "plugin_files": "Datoteke dodataka (*.js *.mjs *.qss)",

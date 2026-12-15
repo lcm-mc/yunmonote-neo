@@ -228,7 +228,7 @@
         "log": "Nā Waihona Moʻolelo (*.log)",
         "dat": "Nā Waihona DAT (*.dat)",
         "text": "Nā Waihona Kikokikona (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word palapala (*.doc *.docx *.docm *.dotx)",
         "python": "Nā Waihona Python (*.py)",
         "all_files": "Nā Waihona a Pau (*)",
         "plugin_files": "Nā Waihona Pākuhi (*.js *.mjs *.qss)",

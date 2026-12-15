@@ -228,7 +228,7 @@
         "log": "Log‑allaffik (*.log)",
         "dat": "DAT‑allaffik (*.dat)",
         "text": "Tekst‑allaffik (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word allakkat (*.doc *.docx *.docm *.dotx)",
         "python": "Python‑allaffik (*.py)",
         "all_files": "Tamarmik allaffit (*)",
         "plugin_files": "Plugin‑allaffit (*.js *.mjs *.qss)",

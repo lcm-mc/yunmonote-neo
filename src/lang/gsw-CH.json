@@ -228,7 +228,7 @@
         "log": "Log-Dateie (*.log)",
         "dat": "DAT-Dateie (*.dat)",
         "text": "Textdateie (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-Dokumänt (*.doc *.docx *.docm *.dotx)",
         "python": "Python-Dateie (*.py)",
         "all_files": "Alli Dateie (*)",
         "plugin_files": "Plugin-Dateie (*.js *.mjs *.qss)",

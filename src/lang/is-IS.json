@@ -228,7 +228,7 @@
         "log": "Annálsskrár (*.log)",
         "dat": "DAT skrár (*.dat)",
         "text": "Textaskrár (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word skjal (*.doc *.docx *.docm *.dotx)",
         "python": "Python skrár (*.py)",
         "all_files": "Allar skrár (*)",
         "plugin_files": "Tengiforritsskrár (*.js *.mjs *.qss)",

@@ -1,5 +1,5 @@
 {
-    "app_name": "ブルアカイブやったことある？",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "ファイル (&F)",
@@ -205,8 +205,8 @@
         "plugin_files": "プラグインファイル (*.js *.mjs *.qss)",
         "javascript": "JavaScript ファイル (*.js *.mjs)",
         "qt_style": "Qt スタイルファイル (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "VBScript ファイル (*.vbs)",
+        "bat": "バッチ ファイル (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "新しいファイル",
@@ -269,15 +269,15 @@
         "js_check_no_node": "（Node.js が利用できません。基本的な括弧チェックのみ）",
         "js_may_pass": "JavaScriptの基本的な括弧チェックに合格しました（Node.js がインストールされていないため完全なチェックは省略）",
         "md_unclosed_fence": "Markdown警告: {line}行目で始まるコードフェンスが閉じられていません",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "VBS 構文エラー: {line} 行目に予期しない '{ch}'",
+        "vbs_unclosed_bracket": "VBS 構文エラー: '{ch}' が閉じられていません（{line} 行目で開始）",
+        "vbs_unclosed_struct": "VBS 構文警告: 閉じられていない {struct} 構造が {count} 件検出されました",
+        "vbs_extra_struct": "VBS 構文警告: 余分な {struct} 終了キーワードが {count} 件検出されました",
+        "bat_bracket": "BAT 構文エラー: {line} 行目に予期しない '{ch}'",
+        "bat_unclosed_bracket": "BAT 構文エラー: '{ch}' が閉じられていません（{line} 行目で開始）",
+        "bat_percent": "BAT 構文警告: {line} 行目に対応のない % 記号",
+        "zh_misspell": "中国語のスペル候補: {line} 行目の '{word}' は誤字の可能性があります。'{correct}' が正しい可能性があります",
+        "spell_hint": "スペル候補: {line} 行目の「{word}」は誤りの可能性があります。「{correct}」が正しい可能性があります"
     },
     "system": {
         "apple_events_desc": "Yunmo Note が他のアプリケーションと連携するには Apple Events へのアクセスが必要です",

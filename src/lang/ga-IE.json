@@ -228,7 +228,7 @@
         "log": "Comhaid Loga (*.log)",
         "dat": "Comhaid DAT (*.dat)",
         "text": "Comhaid Téacs (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Doiciméad Word (*.doc *.docx *.docm *.dotx)",
         "python": "Comhaid Python (*.py)",
         "all_files": "Gach Comhad (*)",
         "plugin_files": "Comhaid Bhreiseán (*.js *.mjs *.qss)",

@@ -228,7 +228,7 @@
         "log": "Faidhlichean Loga (*.log)",
         "dat": "Faidhlichean DAT (*.dat)",
         "text": "Faidhlichean Teacsa (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Sgrìobhainn Word (*.doc *.docx *.docm *.dotx)",
         "python": "Faidhlichean Python (*.py)",
         "all_files": "Gach Faidhle (*)",
         "plugin_files": "Faidhlichean Plugain (*.js *.mjs *.qss)",

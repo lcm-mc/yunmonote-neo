@@ -228,7 +228,7 @@
         "log": "Naplófájl (*.log)",
         "dat": "DAT‑fájl (*.dat)",
         "text": "Szövegfájl (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-dokumentum (*.doc *.docx *.docm *.dotx)",
         "python": "Python‑fájl (*.py)",
         "all_files": "Minden fájl (*)",
         "plugin_files": "Bővítményfájlok (*.js *.mjs *.qss)",

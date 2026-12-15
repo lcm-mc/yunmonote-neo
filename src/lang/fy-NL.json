@@ -228,7 +228,7 @@
         "log": "Log‑bestân (*.log)",
         "dat": "DAT‑bestân (*.dat)",
         "text": "Tekstbestân (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-dokumint (*.doc *.docx *.docm *.dotx)",
         "python": "Python‑bestân (*.py)",
         "all_files": "Alle bestannen (*)",
         "plugin_files": "Pluginbestannen (*.js *.mjs *.qss)",

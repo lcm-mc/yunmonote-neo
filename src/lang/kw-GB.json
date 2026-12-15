@@ -228,7 +228,7 @@
         "log": "Restrow kovadh (*.log)",
         "dat": "Restrow DAT (*.dat)",
         "text": "Restrow teksten (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word skrifen (*.doc *.docx *.docm *.dotx)",
         "python": "Restrow Python (*.py)",
         "all_files": "Oll restrow (*)",
         "plugin_files": "Restrow plugins (*.js *.mjs *.qss)",

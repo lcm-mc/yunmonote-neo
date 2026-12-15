@@ -1,5 +1,5 @@
 {
-    "app_name": "Nuapurista kuulu se polokan tahti jalakani pohjii kutkutti.\nIevan äiti se tyttöösä vahti vaan kyllähän Ieva sen jutkutti，\nsillä ei meitä silloin kiellot haittaa kun myö tanssimme laiasta laitaan.\nSalivili hipput tupput täppyt äppyt tipput hilijalleen.\nIevan suu oli vehnäsellä ko immeiset onnee toevotti.\npeä oli märkänä jokaisella ja viulu se vinku ja voevotti.\nEi tätä poikoo märkyys haittaa sillon ko laskoo laiasta laitaan.\nSalivili hipput tupput täppyt äppyt tipput hilijalleen.\nIevan äiti se kammarissa virsi veisata huijjuutti，\nkun tämä poika naapurissa ämmän tyttöä nuijjuutti.\nEikä tätä poikoo ämmät haittaa sillon ko laskoo laiasta laitaan.\nSalivili hipput tupput täppyt äppyt tipput hilijalleen.\nHilipati hilipati hilipati hillaa，\nhilipati hilipati hilipampaa.\nJalituli jallaa talituli jallaa\ntilitali tilitali tilitantaa.\nHalituli jallaa tilituli tallaa\ntilitili tilitili tilitili tallaa.\nHalituli tilitali jallati jallan，\ntilitali talitali helevantaa.\nRimpatirallaa ripirapirallaa rumpatiruppa ripirampuu.\nJakkarittaa rippari lapalan tulituli lallan tipiran tuu.\nJatsu tsappari dikkari dallan tittari tillan titstan dullaa，\ndipidapi dallaa ruppati rupiran kurikan kukka ja kirikan kuu.\nRatsatsaa ja ripidabi dilla beritstan dillan dellan doo.\nA baribbattaa baribbariiba ribiribi distan dellan doo.\nJa barillas dillan deia dooa daba daba daba daba daba duvja vuu.\nBaristal dillas dillan duu ba daga daiga daida duu duu deiga dou.\nSiellä oli lystiä soiton jäläkeen sain minä kerran sytkyyttee.\nKottiin ko mäntii ni mäntii se riitelj ja Ieva jo alako nyyhkyytteek.\nminä sanon Ievalle mitäpä se haittaa laskemma vielhi laiasta laitaa.",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Tiedosto (&F)",
@@ -199,14 +199,14 @@
         "log": "Lokitiedostot (*.log)",
         "dat": "DAT-tiedostot (*.dat)",
         "text": "Tekstitiedostot (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-asiakirja (*.doc *.docx *.docm *.dotx)",
         "python": "Python-tiedostot (*.py)",
         "all_files": "Kaikki tiedostot (*)",
         "plugin_files": "Liitännäistiedostot (*.js *.mjs *.qss)",
         "javascript": "JavaScript-tiedostot (*.js *.mjs)",
         "qt_style": "Qt-tyylitiedostot (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "VBScript-tiedostot (*.vbs)",
+        "bat": "Batch-tiedostot (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Uusi tiedosto",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js ei ole käytettävissä; vain perussulkutarkistus)",
         "js_may_pass": "JavaScriptin perussulkutarkistus läpäisty (Node.js ei ole asennettu, täyttä tarkistusta ei tehty)",
         "md_unclosed_fence": "Markdown-varoitus: riviltä {line} alkava koodilohko ei ole suljettu",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "VBS-syntaksivirhe: odottamaton '{ch}' rivillä {line}",
+        "vbs_unclosed_bracket": "VBS-syntaksivirhe: '{ch}' ei ole suljettu (alkoi rivillä {line})",
+        "vbs_unclosed_struct": "VBS-syntaksivaroitus: havaittu {count} sulkematonta {struct}-rakennetta",
+        "vbs_extra_struct": "VBS-syntaksivaroitus: havaittu {count} ylimääräistä {struct}-sulkemisavainsanaa",
+        "bat_bracket": "BAT-syntaksivirhe: odottamaton '{ch}' rivillä {line}",
+        "bat_unclosed_bracket": "BAT-syntaksivirhe: '{ch}' ei ole suljettu (alkoi rivillä {line})",
+        "bat_percent": "BAT-syntaksivaroitus: pariton %-merkki rivillä {line}",
+        "zh_misspell": "Kiinan oikeinkirjoitusehdotus: '{word}' rivillä {line} saattaa olla kirjoitusvirhe, pitäisi olla '{correct}'",
+        "spell_hint": "Oikeinkirjoitusehdotus: ”{word}” rivillä {line} saattaa olla väärin, pitäisi olla ”{correct}”"
     },
     "system": {
         "apple_events_desc": "Yunmo Note tarvitsee pääsyn Apple Events -tapahtumiin ollakseen vuorovaikutuksessa muiden sovellusten kanssa",

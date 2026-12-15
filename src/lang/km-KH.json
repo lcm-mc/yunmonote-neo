@@ -228,7 +228,7 @@
         "log": "ឯកសារកំណត់ហេតុ (*.log)",
         "dat": "ឯកសារ DAT (*.dat)",
         "text": "ឯកសារអត្ថបទ (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "ឯកសារ Word (*.doc *.docx *.docm *.dotx)",
         "python": "ឯកសារ Python (*.py)",
         "all_files": "ឯកសារទាំងអស់ (*)",
         "plugin_files": "ឯកសារកម្មវិធីជំនួយ (*.js *.mjs *.qss)",

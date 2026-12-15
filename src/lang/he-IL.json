@@ -228,7 +228,7 @@
         "log": "קבצי יומן (*.log)",
         "dat": "קבצי DAT (*.dat)",
         "text": "קבצי טקסט (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "מסמך Word (*.doc *.docx *.docm *.dotx)",
         "python": "קבצי Python (*.py)",
         "all_files": "כל הקבצים (*)",
         "plugin_files": "קבצי תוסף (*.js *.mjs *.qss)",

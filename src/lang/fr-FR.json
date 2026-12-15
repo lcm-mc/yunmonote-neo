@@ -1,5 +1,5 @@
 {
-    "app_name": "J'ai entendu dire que le salut militaire en France se fait en levant les deux mains au-dessus de la tête comme pour se rendre.",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Fichier (&F)",
@@ -199,14 +199,14 @@
         "log": "Fichiers log (*.log)",
         "dat": "Fichiers DAT (*.dat)",
         "text": "Fichiers texte (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Document Word (*.doc *.docx *.docm *.dotx)",
         "python": "Fichiers Python (*.py)",
         "all_files": "Tous les fichiers (*)",
         "plugin_files": "Fichiers plugin (*.js *.mjs *.qss)",
         "javascript": "Fichiers JavaScript (*.js *.mjs)",
         "qt_style": "Fichiers de style Qt (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "Fichiers VBScript (*.vbs)",
+        "bat": "Fichiers batch (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Nouveau fichier",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js indisponible ; vérification de base des parenthèses uniquement)",
         "js_may_pass": "Vérification de base des parenthèses JavaScript réussie (Node.js non installé, pas de vérification complète)",
         "md_unclosed_fence": "Avertissement Markdown : bloc de code commençant à la ligne {line} non fermé",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "Erreur de syntaxe VBS : « {ch} » inattendu à la ligne {line}",
+        "vbs_unclosed_bracket": "Erreur de syntaxe VBS : « {ch} » n'est pas fermé (commencé à la ligne {line})",
+        "vbs_unclosed_struct": "Avertissement de syntaxe VBS : {count} structure(s) {struct} non fermée(s) détectée(s)",
+        "vbs_extra_struct": "Avertissement de syntaxe VBS : {count} mot(s)-clé(s) de fermeture {struct} en trop détecté(s)",
+        "bat_bracket": "Erreur de syntaxe BAT : « {ch} » inattendu à la ligne {line}",
+        "bat_unclosed_bracket": "Erreur de syntaxe BAT : « {ch} » n'est pas fermé (commencé à la ligne {line})",
+        "bat_percent": "Avertissement de syntaxe BAT : symbole % non apparié à la ligne {line}",
+        "zh_misspell": "Suggestion orthographique chinoise : « {word} » à la ligne {line} est peut-être une faute, devrait être « {correct} »",
+        "spell_hint": "Suggestion orthographique : « {word} » à la ligne {line} est peut-être incorrect, devrait être « {correct} »"
     },
     "system": {
         "apple_events_desc": "Yunmo Note a besoin d'accéder aux événements Apple pour interagir avec d'autres applications",
