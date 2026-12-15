@@ -1,5 +1,5 @@
 {
-    "app_name": "Ĉu iu ja uzas ĉi tion?",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Noto - Yunmo Note",
     "menus": {
         "file": "Dosiero (&F)",
@@ -199,7 +199,7 @@
         "log": "Protokolaj dosieroj (*.log)",
         "dat": "DAT-dosieroj (*.dat)",
         "text": "Tekstaj dosieroj (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-dokumento (*.doc *.docx *.docm *.dotx)",
         "python": "Python-dosieroj (*.py)",
         "all_files": "Ĉiuj dosieroj (*)",
         "plugin_files": "Kromprogramaj dosieroj (*.js *.mjs *.qss)",

@@ -228,7 +228,7 @@
         "log": "Restroù marilh (*.log)",
         "dat": "Restroù DAT (*.dat)",
         "text": "Restroù testenn (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word teuliad (*.doc *.docx *.docm *.dotx)",
         "python": "Restroù Python (*.py)",
         "all_files": "An holl restroù (*)",
         "plugin_files": "Restroù stlennad (*.js *.mjs *.qss)",

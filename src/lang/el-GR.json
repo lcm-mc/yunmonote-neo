@@ -228,7 +228,7 @@
         "log": "Αρχείο καταγραφής (*.log)",
         "dat": "Αρχείο DAT (*.dat)",
         "text": "Αρχείο κειμένου (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Έγγραφο Word (*.doc *.docx *.docm *.dotx)",
         "python": "Αρχείο Python (*.py)",
         "all_files": "Όλα τα αρχεία (*)",
         "plugin_files": "Αρχεία προσθηκών (*.js *.mjs *.qss)",

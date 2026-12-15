@@ -1,5 +1,5 @@
 {
-    "app_name": "السلام العالمي",
+    "app_name": "Yunmo Note",
     "window_title": "يونمو نوت - Yunmo Note",
     "menus": {
         "file": "ملف (&F)",
@@ -199,7 +199,7 @@
         "log": "ملفات السجل (*.log)",
         "dat": "ملفات DAT (*.dat)",
         "text": "ملفات نصية (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "مستند Word (*.doc *.docx *.docm *.dotx)",
         "python": "ملفات Python (*.py)",
         "all_files": "جميع الملفات (*)",
         "plugin_files": "ملفات الإضافات (*.js *.mjs *.qss)",

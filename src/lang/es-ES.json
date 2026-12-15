@@ -1,5 +1,5 @@
 {
-    "app_name": "¿Por qué en 'Hearts of Iron IV' España siempre está en guerra civil o en camino a ella?",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Archivo (&F)",
@@ -199,14 +199,14 @@
         "log": "Archivos de registro (*.log)",
         "dat": "Archivos DAT (*.dat)",
         "text": "Archivos de texto (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Documento de Word (*.doc *.docx *.docm *.dotx)",
         "python": "Archivos Python (*.py)",
         "all_files": "Todos los archivos (*)",
         "plugin_files": "Archivos de complemento (*.js *.mjs *.qss)",
         "javascript": "Archivos JavaScript (*.js *.mjs)",
         "qt_style": "Archivos de estilo Qt (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "Archivos VBScript (*.vbs)",
+        "bat": "Archivos por lotes (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Nuevo archivo",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js no disponible; solo verificación básica de paréntesis)",
         "js_may_pass": "Verificación básica de paréntesis de JavaScript superada (Node.js no instalado, sin verificación completa)",
         "md_unclosed_fence": "Advertencia de Markdown: bloque de código que comienza en la línea {line} no cerrado",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "Error de sintaxis VBS: '{ch}' inesperado en la línea {line}",
+        "vbs_unclosed_bracket": "Error de sintaxis VBS: '{ch}' no está cerrado (iniciado en la línea {line})",
+        "vbs_unclosed_struct": "Advertencia de sintaxis VBS: se detectaron {count} estructuras {struct} sin cerrar",
+        "vbs_extra_struct": "Advertencia de sintaxis VBS: se detectaron {count} palabras clave de cierre {struct} adicionales",
+        "bat_bracket": "Error de sintaxis BAT: '{ch}' inesperado en la línea {line}",
+        "bat_unclosed_bracket": "Error de sintaxis BAT: '{ch}' no está cerrado (iniciado en la línea {line})",
+        "bat_percent": "Advertencia de sintaxis BAT: símbolo % sin pareja en la línea {line}",
+        "zh_misspell": "Sugerencia ortográfica de chino: '{word}' en la línea {line} podría ser un error, debería ser '{correct}'",
+        "spell_hint": "Sugerencia ortográfica: «{word}» en la línea {line} podría ser incorrecto, debería ser «{correct}»"
     },
     "system": {
         "apple_events_desc": "Yunmo Note necesita acceso a los eventos de Apple para interactuar con otras aplicaciones",

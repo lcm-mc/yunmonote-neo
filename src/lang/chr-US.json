@@ -228,7 +228,7 @@
         "log": "ᎶᎦ ᎤᏓᏟᎶᏍ (*.log)",
         "dat": "DAT ᎤᏓᏟᎶᏍ (*.dat)",
         "text": "ᏖᎦᏍᏗ ᎤᏓᏟᎶᏍ (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word ᎪᏪᎵ (*.doc *.docx *.docm *.dotx)",
         "python": "Python ᎤᏓᏟᎶᏍ (*.py)",
         "all_files": "ᏱᏍᏗ ᎤᏓᏟᎶᏍ (*)",
         "plugin_files": "ᏒᎵᎩᏃ ᎤᏓᏟᎶᏍ (*.js *.mjs *.qss)",

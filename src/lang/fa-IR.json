@@ -228,7 +228,7 @@
         "log": "پرونده‌های گزارش (*.log)",
         "dat": "پرونده‌های DAT (*.dat)",
         "text": "پرونده‌های متنی (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "سند Word (*.doc *.docx *.docm *.dotx)",
         "python": "پرونده‌های Python (*.py)",
         "all_files": "همه پرونده‌ها (*)",
         "plugin_files": "پرونده‌های افزونه (*.js *.mjs *.qss)",

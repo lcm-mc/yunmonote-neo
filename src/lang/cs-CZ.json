@@ -228,7 +228,7 @@
         "log": "Protokolovací soubory (*.log)",
         "dat": "DAT soubory (*.dat)",
         "text": "Textové soubory (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python soubory (*.py)",
         "all_files": "Všechny soubory (*)",
         "plugin_files": "Soubory zásuvných modulů (*.js *.mjs *.qss)",

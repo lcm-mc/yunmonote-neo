@@ -228,7 +228,7 @@
         "log": "Ffeiliau Log (*.log)",
         "dat": "Ffeiliau DAT (*.dat)",
         "text": "Ffeiliau Testun (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word dogfen (*.doc *.docx *.docm *.dotx)",
         "python": "Ffeiliau Python (*.py)",
         "all_files": "Pob Ffeil (*)",
         "plugin_files": "Ffeiliau Ategyn (*.js *.mjs *.qss)",

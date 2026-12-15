@@ -1,5 +1,5 @@
 {
-    "app_name": "要被德奥合并了（悲）",
+    "app_name": "Yunmo Note",
     "window_title": "Yunmo Note",
     "menus": {
         "file": "Datei (&F)",
@@ -199,14 +199,14 @@
         "log": "Logdateien (*.log)",
         "dat": "DAT-Dateien (*.dat)",
         "text": "Textdateien (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word-Dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Python-Dateien (*.py)",
         "all_files": "Alle Dateien (*)",
         "plugin_files": "Plugin-Dateien (*.js *.mjs *.qss)",
         "javascript": "JavaScript-Dateien (*.js *.mjs)",
         "qt_style": "Qt-Stildateien (*.qss)",
-        "vbs": "VBScript Files (*.vbs)",
-        "bat": "Batch Files (*.bat *.cmd)"
+        "vbs": "VBScript-Dateien (*.vbs)",
+        "bat": "Batch-Dateien (*.bat *.cmd)"
     },
     "window_states": {
         "new_file": "Neue Datei",
@@ -269,15 +269,15 @@
         "js_check_no_node": "(Node.js nicht verfügbar; nur grundlegende Klammerprüfung)",
         "js_may_pass": "JavaScript-Grundprüfung der Klammern bestanden (Node.js nicht installiert, keine vollständige Prüfung)",
         "md_unclosed_fence": "Markdown-Warnung: Der Codeblock ab Zeile {line} ist nicht geschlossen",
-        "vbs_bracket": "VBS syntax error: unexpected '{ch}' on line {line}",
-        "vbs_unclosed_bracket": "VBS syntax error: '{ch}' is not closed (started on line {line})",
-        "vbs_unclosed_struct": "VBS syntax warning: {count} unclosed {struct} structure(s) detected",
-        "vbs_extra_struct": "VBS syntax warning: {count} extra {struct} closing keyword(s) detected",
-        "bat_bracket": "BAT syntax error: unexpected '{ch}' on line {line}",
-        "bat_unclosed_bracket": "BAT syntax error: '{ch}' is not closed (started on line {line})",
-        "bat_percent": "BAT syntax warning: unpaired % symbol on line {line}",
-        "zh_misspell": "Chinese spelling suggestion: '{word}' on line {line} may be a typo, should be '{correct}'",
-        "spell_hint": "Spelling suggestion: “{word}” on line {line} may be wrong, should be “{correct}”"
+        "vbs_bracket": "VBS-Syntaxfehler: unerwartetes '{ch}' in Zeile {line}",
+        "vbs_unclosed_bracket": "VBS-Syntaxfehler: '{ch}' ist nicht geschlossen (begonnen in Zeile {line})",
+        "vbs_unclosed_struct": "VBS-Syntaxwarnung: {count} nicht geschlossene {struct}-Struktur(en) erkannt",
+        "vbs_extra_struct": "VBS-Syntaxwarnung: {count} überzählige(s) schließende(s) {struct}-Schlüsselwort(er) erkannt",
+        "bat_bracket": "BAT-Syntaxfehler: unerwartetes '{ch}' in Zeile {line}",
+        "bat_unclosed_bracket": "BAT-Syntaxfehler: '{ch}' ist nicht geschlossen (begonnen in Zeile {line})",
+        "bat_percent": "BAT-Syntaxwarnung: ungepaartes %-Zeichen in Zeile {line}",
+        "zh_misspell": "Chinesische Rechtschreibempfehlung: „{word}“ in Zeile {line} ist möglicherweise ein Tippfehler, sollte „{correct}“ sein",
+        "spell_hint": "Rechtschreibempfehlung: „{word}“ in Zeile {line} ist möglicherweise falsch, sollte „{correct}“ sein"
     },
     "system": {
         "apple_events_desc": "Yunmo Note benötigt Zugriff auf Apple Events, um mit anderen Anwendungen zu interagieren",

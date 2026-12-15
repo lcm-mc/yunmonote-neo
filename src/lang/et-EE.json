@@ -228,7 +228,7 @@
         "log": "Logifailid (*.log)",
         "dat": "DAT-failid (*.dat)",
         "text": "Tekstifailid (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Wordi dokument (*.doc *.docx *.docm *.dotx)",
         "python": "Pythoni failid (*.py)",
         "all_files": "Kõik failid (*)",
         "plugin_files": "Pistikprogrammide failid (*.js *.mjs *.qss)",

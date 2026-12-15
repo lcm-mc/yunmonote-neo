@@ -1,5 +1,5 @@
 {
-    "app_name": "ངས་རྒྱལ་ལམ་318ཐོག་སི་ཁྲོན་བོད་ཀྱི་ལམ་ཐིག་ལ་ཞོན་ན་འདོད།",
+    "app_name": "Yunmo Note",
     "window_title": "ཡུན་མོ་ཟིན་ཐོ། - Yunmo Note",
     "menus": {
         "file": "ཡིག་ཆ། (&F)",
@@ -199,7 +199,7 @@
         "log": "ཐོ་ཡིག། (*.log)",
         "dat": "DAT ཡིག་ཆ། (*.dat)",
         "text": "ཡིག་ཆ་རྙིང་པ། (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word ཡིག་ཆ། (*.doc *.docx *.docm *.dotx)",
         "python": "Python ཡིག་ཆ། (*.py)",
         "all_files": "ཡིག་ཆ་ཡོངས། (*)",
         "plugin_files": "སྒྲིག་ཆས་ཡིག་ཆ། (*.js *.mjs *.qss)",

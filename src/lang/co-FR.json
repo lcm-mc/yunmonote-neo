@@ -228,7 +228,7 @@
         "log": "Schedarii di log (*.log)",
         "dat": "Schedarii DAT (*.dat)",
         "text": "Schedarii di testu (*.txt)",
-        "docx": "Word Document (*.doc *.docx *.docm *.dotx)",
+        "docx": "Word documentu (*.doc *.docx *.docm *.dotx)",
         "python": "Schedarii Python (*.py)",
         "all_files": "Tutti i schedarii (*)",
         "plugin_files": "Schedarii di plugin (*.js *.mjs *.qss)",
