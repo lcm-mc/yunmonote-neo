@@ -194,9 +194,13 @@ class SettingsDialog(QDialog):
         bottom.addWidget(self.close_btn)
         main_layout.addLayout(bottom)
 
-        self.nav.setCurrentRow(0)
         self.nav.currentRowChanged.connect(self.stack.setCurrentIndex)
         self.populate_nav()
+        #  顺序注意：必须在 populate_nav() 之后再设当前行。QListWidget 此时为空，
+        #  先 setCurrentRow(0) 会设置失败（row 仍为 -1），导航高亮与页面都停在第 0 页；
+        #  而页面切换依赖 currentRowChanged 信号。
+        self.nav.setCurrentRow(0)
+        self.stack.setCurrentIndex(0)
 
     def select_page(self, name):
         """按名称切到指定设置页（theme/font/plugin/assoc/language/lt/log/misc）。"""
@@ -244,8 +248,10 @@ class SettingsDialog(QDialog):
         return lbl
 
     #  helper translation shortcuts w/ defaults
-    def _t(self, *keys, default=None):
-        return self.lang_mgr.t(*keys, default=default)
+    def _t(self, *keys, default=None, **kwargs):
+        #  透传格式参数（如 plugins.name_list 的 name/file/perms），否则格式化
+        #  translation 带占位符时会被直接 TypeError。
+        return self.lang_mgr.t(*keys, default=default, **kwargs)
 
     def _t_theme(self):
         return self._t('settings', 'section_theme', default='外观与主题')
