@@ -125,7 +125,46 @@ _METHOD_PERMISSIONS = {
     'pyResolvePath': 'exec',
     'pyResolvePathCall': 'exec',
     'pyExecute': 'exec',
+    # 其余基础方法（编辑器读写 / 控件桥 / 日志等）显式声明为无需权限，
+    # 便于在插件管理器中按方法来源推导所需权限。
+    'log': None,
+    'pluginReady': None,
+    'subscribeEvent': None,
+    'pluginFinish': None,
+    'getEditorText': None,
+    'setEditorText': None,
+    'getSelectedText': None,
+    'replaceSelectedText': None,
+    'insertText': None,
+    'getEditorPath': None,
+    'getCursorPosition': None,
+    'setCursorPosition': None,
+    'getBlockCount': None,
+    'getLineText': None,
+    'getWindowTitle': None,
+    'setWindowTitle': None,
+    'getSystemInfo': None,
+    'getPluginInfo': None,
+    'getLanguage': None,
+    'createWidget': None,
+    'setWidgetText': None,
+    'getWidgetText': None,
+    'setWidgetProperty': None,
+    'getWidgetProperty': None,
+    'addToLayout': None,
+    'clearPluginPanel': None,
+    'setWidgetItems': None,
+    'getWidgetCurrentIndex': None,
+    'setWidgetCurrentIndex': None,
+    'getWidgetCurrentItemText': None,
+    'setWidgetChecked': None,
+    'getWidgetChecked': None,
+    'pyRelease': None,
 }
+
+
+# 高风险权限：运行前需要二次确认（可执行外部命令 / 读写本地文件 / 打开外部资源）。
+HIGH_RISK_PERMISSIONS = frozenset({'exec', 'filesystem', 'open'})
 
 
 def parse_permissions(plugin_path):
@@ -163,8 +202,28 @@ def parse_permissions(plugin_path):
     return granted
 
 
+def _ui_t(*keys, default=None, **kwargs):
+    """便捷获取当前语言的 UI 文案翻译（找不到时回退到 default）。"""
+    try:
+        from language_manager import get_language_manager
+        return get_language_manager().t(*keys, default=default, **kwargs)
+    except Exception:
+        return default if default is not None else '.'.join(keys)
+
+
+def _short_permission(perm):
+    """返回权限的显示名（缺失时回退为权限名本身）。"""
+    return _ui_t('plugins', 'perm_' + str(perm), default=str(perm))
+
+
 def _locate_node():
     """查找 node 可执行文件。返回节点命令（可能带路径）或 None。"""
+    # Windows 上优先 node.exe：同时存在 node（sh 脚本）与 node.exe 时，
+    # 直接起 node（无扩展名）会走 ShellExecute 失败，因此先探测 .exe。
+    if os.name == 'nt':
+        node_exe = shutil.which('node.exe')
+        if node_exe:
+            return node_exe
     node = shutil.which('node')
     if node:
         return node
@@ -242,6 +301,8 @@ class NodePluginHost(QObject):
         self._next_handle = 1       # 控件句柄用单调递增计数，避免 id() 复用
         self._py = _PyObjRegistry()
         self._on_finish_cb = None
+        self._on_started_cb = None
+        self._started = False
         self._finish_reported = False
         # 是否为「主动关闭」（stop/close 触发）：若是，忽略随后的 Crashed/Killed
         # 错误信号，避免日志里出现误导性的「Node 进程错误」。
@@ -254,7 +315,9 @@ class NodePluginHost(QObject):
         """启动 node 子进程，加载插件。"""
         node = _locate_node()
         if not node:
-            self._fail('Node.js 未找到，请安装 Node.js 并加入 PATH 后重试。')
+            self._fail(_ui_t(
+                'messages', 'node_not_found',
+                default='未找到 Node.js：请安装 Node.js 并加入 PATH 后重试。'))
             return
 
         api = os.path.join(os.path.dirname(__file__), '..', 'node_api.js')
@@ -275,8 +338,15 @@ class NodePluginHost(QObject):
         logger.info("启动 Node 插件: node %s", ' '.join(repr(a) for a in args))
         self.proc.start(node, args)
         if not self.proc.waitForStarted(5000):              #0v0
-            self._fail('Node.js 启动失败（超时）。')           #qwq
-                                                           #awa
+            self._fail(_ui_t('messages', 'node_start_timeout',          #qwq
+                             default='Node.js 启动失败（超时）。'))      #awa
+            return
+        self._started = True
+        if self._on_started_cb:
+            try:
+                self._on_started_cb()
+            except Exception:
+                logger.exception("插件启动回调执行失败")
     def stop(self):
         """停止插件进程并释放桥接资源。
 
@@ -305,6 +375,17 @@ class NodePluginHost(QObject):
             # 释放已注册的 Python 对象引用，回收内存
             self._py.clear()
             self._widgets.clear()
+            self._line_buffer = b''
+
+    def remove_widgets(self):
+        """移除本宿主添加到插件面板上的全部控件（销毁）。"""
+        for w in list(self._widgets.values()):
+            try:
+                w.setParent(None)
+                w.deleteLater()
+            except Exception:
+                logger.exception("移除插件控件失败")
+        self._widgets.clear()
 
     def _send_control(self, msg):
         """向 node 写一条不经过 rpc 请求/响应的控制消息。"""
@@ -320,15 +401,25 @@ class NodePluginHost(QObject):
         return self.proc.state() != QProcess.ProcessState.NotRunning
 
     def set_on_finish(self, cb):
-        """设置插件结束时的回调 cb(success: bool, output: str)。"""
+        """设置插件结束时的回调 cb(success: bool, output: str, started: bool)。
+
+        started 为 False 表示宿主在启动阶段就失败（Node 未找到 / 启动超时），
+        这类错误应以非阻塞状态栏提示为主，而不是弹出「执行失败」消息框。
+        """
         self._on_finish_cb = cb
+
+    def set_on_started(self, cb):
+        """设置插件进程成功启动后的回调 cb()。"""
+        self._on_started_cb = cb
+
+    def plugin_name(self):
+        """返回插件文件名（不含路径）。"""
+        return os.path.basename(self.plugin_path)
 
     # -- 内部：错误处理 ----------------------------------------------------
     def _fail(self, message):
         logger.error("Node 插件失败: %s", message)
-        if self._on_finish_cb:
-            self._finish_reported = True
-            self._on_finish_cb(False, message)
+        self._report_finish(False, message)
         self.stop()
 
     # -- stdio -------------------------------------------------------------
@@ -466,9 +557,7 @@ class NodePluginHost(QObject):
 
     def _m_pluginFinish(self, params):
         logger.info("Node 插件主动结束: %s", params.get('result'))
-        if self._on_finish_cb:
-            self._finish_reported = True
-            self._on_finish_cb(True, str(params.get('result', '')))
+        self._report_finish(True, str(params.get('result', '')))
         self.stop()
         return True
 
@@ -709,7 +798,19 @@ class NodePluginHost(QObject):
         w = self._widgets.get(params.get('handle'))
         if w is None:
             raise ValueError('无效控件句柄')
-        self.controller.add_plugin_widget(w)
+        index = params.get('index')
+        try:
+            index = int(index) if index is not None else None
+        except (TypeError, ValueError):
+            index = None
+        fn = getattr(self.controller, 'add_plugin_widget', None)
+        if fn is None:
+            return False
+        try:
+            fn(w, index)
+        except TypeError:
+            # 兼容旧控制器签名 add_plugin_widget(widget)
+            fn(w)
         return True
 
     def _m_clearPluginPanel(self, params):
@@ -1254,14 +1355,24 @@ class NodePluginHost(QObject):
         return True
 
     # -- 结束 --------------------------------------------------------------
+    def _report_finish(self, success, text):
+        """统一调用结束回调，兼容 2 参与 3 参（带 started 标志）两种签名。"""
+        cb = self._on_finish_cb
+        if not cb or self._finish_reported:
+            return
+        self._finish_reported = True
+        started = getattr(self, '_started', False)
+        try:
+            cb(success, text, started)
+        except TypeError:
+            cb(success, text)
+
     def _on_finished(self, exit_code, exit_status):
         # 主动关闭（stop/close）引起的结束不当作插件结果上报，避免在关闭
         # 流程中弹出“插件执行成功/失败”的回调或消息框。
         if self._stopping:
             return
-        if not self._finish_reported and self._on_finish_cb:
-            self._finish_reported = True
-            self._on_finish_cb(True, '插件进程退出，code=%s' % exit_code)
+        self._report_finish(True, '插件进程退出，code=%s' % exit_code)
 
     def _on_error(self, error):
         # 主动关闭导致的 Crashed / Killed / CantLaunch 等是预期的，作为信息记录，
@@ -1273,9 +1384,7 @@ class NodePluginHost(QObject):
             logger.info("Node 进程在关闭期间按预期结束: %s", error)
             return
         logger.error("Node 进程错误: %s", error)
-        if not self._finish_reported and self._on_finish_cb:
-            self._finish_reported = True
-            self._on_finish_cb(False, 'Node 进程错误: %s' % error)
+        self._report_finish(False, 'Node 进程错误: %s' % error)
 
 
 

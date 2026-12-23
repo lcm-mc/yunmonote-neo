@@ -198,6 +198,27 @@ class SettingsDialog(QDialog):
         self.nav.currentRowChanged.connect(self.stack.setCurrentIndex)
         self.populate_nav()
 
+    def select_page(self, name):
+        """按名称切到指定设置页（theme/font/plugin/assoc/language/lt/log/misc）。"""
+        pages = {
+            'theme': self.page_theme,
+            'font': self.page_font,
+            'plugin': self.page_plugin,
+            'assoc': self.page_assoc,
+            'language': self.page_lang,
+            'lt': self.page_lt,
+            'log': self.page_log,
+            'misc': self.page_misc,
+        }
+        page = pages.get(name)
+        if page is None:
+            return False
+        idx = self.stack.indexOf(page)
+        if idx >= 0:
+            self.stack.setCurrentIndex(idx)
+            self.nav.setCurrentRow(min(idx, self.nav.count() - 1))
+        return True
+
     def populate_nav(self):
         names = [
             self._t_theme(),
@@ -607,6 +628,8 @@ class SettingsDialog(QDialog):
         v.addWidget(hint)
 
         self.plugin_list = QListWidget()
+        self.plugin_list.setAlternatingRowColors(True)
+        self.plugin_list.itemDoubleClicked.connect(self._on_plugin_double_clicked)
         v.addWidget(self.plugin_list, 1)
 
         btns = QHBoxLayout()
@@ -618,10 +641,13 @@ class SettingsDialog(QDialog):
         self.load_plugin_btn.clicked.connect(self._call_parent_plugin_load)
         self.exec_plugin_btn = QPushButton(self._t('plugin_menu', 'exec_plugin', default='执行插件'))
         self.exec_plugin_btn.clicked.connect(self._call_parent_plugin_exec)
+        self.open_dir_btn = QPushButton(self._t('plugins', 'open_dir', default='打开插件目录'))
+        self.open_dir_btn.clicked.connect(self._call_parent_plugin_open_dir)
         btns.addWidget(self.refresh_plugin_btn)
         btns.addWidget(self.delete_plugin_btn)
         btns.addWidget(self.load_plugin_btn)
         btns.addWidget(self.exec_plugin_btn)
+        btns.addWidget(self.open_dir_btn)
         btns.addStretch(1)
         v.addLayout(btns)
         return page
@@ -629,10 +655,45 @@ class SettingsDialog(QDialog):
     def _call_parent_plugin_load(self):
         if getattr(self.parent_window, 'loadPlugin', None):
             self.parent_window.loadPlugin()
+        self.refresh_plugin_list()
 
     def _call_parent_plugin_exec(self):
         if getattr(self.parent_window, 'executePlugin', None):
             self.parent_window.executePlugin()
+
+    def _call_parent_plugin_open_dir(self):
+        if getattr(self.parent_window, 'openPluginFolder', None):
+            self.parent_window.openPluginFolder()
+            return
+        try:
+            os.makedirs(plugin_manager.PLUGINS_DIR, exist_ok=True)
+            from PySide6.QtGui import QDesktopServices
+            from PySide6.QtCore import QUrl
+            QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.abspath(plugin_manager.PLUGINS_DIR)))
+        except Exception:
+            logging.exception('打开插件目录失败')
+
+    def _plugin_type_text(self, name):
+        if plugin_manager.is_node_plugin(name):
+            return self._t('plugins', 'type_node', default='Node.js')
+        return self._t('plugins', 'type_qss', default='样式')
+
+    def _plugin_perm_text(self, name):
+        try:
+            perms = plugin_manager.plugin_permissions(name)
+        except Exception:
+            perms = []
+        if not perms:
+            return self._t('plugins', 'perms_none', default='无')
+        return ', '.join(self._t('plugins', 'perm_' + str(p), default=str(p)) for p in perms)
+
+    def _on_plugin_double_clicked(self, item):
+        name = item.data(Qt.ItemDataRole.UserRole)
+        if not name:
+            return
+        parent = self.parent_window
+        if parent is not None and hasattr(parent, 'runPluginByName'):
+            parent.runPluginByName(name)
 
     def reload_plugin_page(self):
         self.refresh_plugin_list()
@@ -640,7 +701,21 @@ class SettingsDialog(QDialog):
     def refresh_plugin_list(self):
         self.plugin_list.clear()
         plugins = plugin_manager.get_available_plugins()
-        self.plugin_list.addItems(plugins)
+        for name in plugins:
+            disp = name
+            try:
+                disp = plugin_manager.plugin_display_name(name)
+            except Exception:
+                pass
+            perm_text = self._plugin_perm_text(name)
+            item = QListWidgetItem()
+            item.setData(Qt.ItemDataRole.UserRole, name)
+            item.setText(f"{disp}  [{self._plugin_type_text(name)}]")
+            # 界面显示权限摘要，避免每次都靠悬停提示查看
+            item.setToolTip(self._t('plugins', 'name_list',
+                                    name=disp, file=name, perms=perm_text,
+                                    default=f'{disp}\n文件: {name}\n权限: {perm_text}'))
+            self.plugin_list.addItem(item)
 
     def delete_selected_plugin(self):
         from PySide6.QtWidgets import QMessageBox
@@ -651,7 +726,7 @@ class SettingsDialog(QDialog):
                                 self._t('dialogs', 'select_plugin_first', default='请先选择要删除的插件'))
             return
         for item in items:
-            name = item.text()
+            name = item.data(Qt.ItemDataRole.UserRole) or item.text()
             answer = QMessageBox.question(
                 self,
                 self._t('dialogs', 'delete', default='删除'),

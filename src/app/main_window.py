@@ -213,13 +213,17 @@ class MainWindow(QMainWindow):
     def _refresh_central_view(self, show_welcome=None):
         """根据当前是否有标签决定显示工作区(tabs)还是欢迎页。
 
-        show_welcome 可显式指定；缺省则：无任何标签(含设置页)时显示欢迎页，
-        否则显示工作区。
+        show_welcome 可显式指定；否则：无任何标签，且没有可见的插件面板时
+        才显示欢迎页，否则显示工作区（保证插件面板/欢迎页不会互相遮挡）。
         """
         if not hasattr(self, 'content_stack'):
             return
         if show_welcome is None:
-            show_welcome = self.tabs.count() == 0
+            panel_visible = bool(
+                getattr(self, 'plugin_panel_container', None) is not None
+                and self.plugin_panel_container.isVisible()
+                and self.plugin_panel_container.isVisibleTo(self.content_stack))
+            show_welcome = self.tabs.count() == 0 and not panel_visible
         if show_welcome:
             self.content_stack.setCurrentWidget(self.welcome_page)
         else:
@@ -516,8 +520,11 @@ class MainWindow(QMainWindow):
 
     # ================= 设置做成标签页（不再单独弹窗） =================
 
-    def _open_settings_page(self):
-        """打开设置页：以标签形式打开（懒建一次），并切到工作区。"""
+    def _open_settings_page(self, page=None):
+        """打开设置页：以标签形式打开（懒建一次），并切到工作区。
+
+        page 可为 theme/font/plugin/assoc/language/lt/log/misc，省略则保留上次所在页。
+        """
         # 懒创建唯一的设置页标签
         if getattr(self, '_settings_page', None) is None:
             from app.settings_dialog import SettingsDialog
@@ -549,6 +556,11 @@ class MainWindow(QMainWindow):
                 self._settings_page.reload_all()
             except Exception:
                 pass
+        if page:
+            try:
+                self._settings_page.select_page(page)
+            except Exception:
+                logging.exception("切换设置页失败: %s", page)
 
     def _close_settings_tab_by_button(self):
         """设置页内“关闭”按钮：关闭设置标签页(可再次打开)。"""
@@ -682,7 +694,37 @@ class MainWindow(QMainWindow):
         #  注：字体、主题、插件、文件关联(默认打开方式)、语言、日志等设置已统一迁移
         #  到单独设置窗口（见 _createSettingsCorner / SettingsDialog）。
         self._createSettingsCorner()
+        self._createPluginMenu()
         logging.debug("菜单栏创建完成")
+
+    def _createPluginMenu(self):
+        """创建「插件」菜单（插件面板开关、管理、加载、运行、帮助）。"""
+        try:
+            menubar = self.menuBar()
+            plugin_menu = menubar.addMenu(self.lang_mgr.t('menus', 'plugin', default='插件'))
+            toggle_action = QAction(self.lang_mgr.t('plugin_menu', 'toggle_panel', default='显示/隐藏插件面板'), self)
+            toggle_action.setShortcut('Ctrl+Shift+E')
+            toggle_action.triggered.connect(self.togglePluginPanel)
+            plugin_menu.addAction(toggle_action)
+            manage_action = QAction(self.lang_mgr.t('plugin_menu', 'manage_plugins', default='插件管理'), self)
+            manage_action.triggered.connect(self.openPluginManager)
+            plugin_menu.addAction(manage_action)
+            plugin_menu.addSeparator()
+            load_action = QAction(self.lang_mgr.t('plugin_menu', 'load_plugin', default='加载插件'), self)
+            load_action.triggered.connect(self.loadPlugin)
+            plugin_menu.addAction(load_action)
+            exec_action = QAction(self.lang_mgr.t('plugin_menu', 'exec_plugin', default='执行插件'), self)
+            exec_action.triggered.connect(self.executePlugin)
+            plugin_menu.addAction(exec_action)
+            open_dir_action = QAction(self.lang_mgr.t('plugin_menu', 'open_plugin_dir', default='打开插件目录'), self)
+            open_dir_action.triggered.connect(self.openPluginFolder)
+            plugin_menu.addAction(open_dir_action)
+            plugin_menu.addSeparator()
+            help_action = QAction(self.lang_mgr.t('plugin_menu', 'plugin_help', default='插件帮助'), self)
+            help_action.triggered.connect(self.showPluginHelp)
+            plugin_menu.addAction(help_action)
+        except Exception:
+            logging.exception("创建插件菜单失败")
 
     def _createSettingsCorner(self):
         """在菜单栏最右侧放置“设置”图标入口（assets/settings.jpg）。
@@ -1534,6 +1576,13 @@ class MainWindow(QMainWindow):
             return
 
         plugin_filename = os.path.basename(plugin_path)
+        if not plugin_manager.is_supported_plugin(plugin_path):
+            ext = os.path.splitext(plugin_filename)[1]
+            QMessageBox.warning(
+                self, self.lang_mgr.t('messages', 'warning', default='警告'),
+                self.lang_mgr.t('messages', 'plugin_unsupported_type', ext=ext,
+                                default=f'不支持的插件类型：{ext}'))
+            return
 
         def _copy():
             # 使用绝对插件目录（不依赖 CWD，与 plugin_manager.PLUGINS_DIR 一致）
@@ -1551,13 +1600,106 @@ class MainWindow(QMainWindow):
                                      self.lang_mgr.t('messages', 'plugin_load_failed', error=str(res),
                                                      default=f'加载插件失败: {str(res)}'))
                 return
-            QMessageBox.information(
-                self, self.lang_mgr.t('messages', 'success', default='成功'),
-                self.lang_mgr.t('messages', 'plugin_loaded', plugin=plugin_filename,
-                                default=f'插件 {plugin_filename} 已加载到插件目录。请使用「执行插件」来运行 Node.js 插件。'))
+            if plugin_manager.is_node_plugin(res):
+                self.runPluginByName(plugin_filename, quiet_success=True)
+            else:
+                QMessageBox.information(
+                    self, self.lang_mgr.t('messages', 'success', default='成功'),
+                    self.lang_mgr.t('messages', 'plugin_loaded', plugin=plugin_filename,
+                                    default=f'插件 {plugin_filename} 已加载到插件目录。请使用「执行插件」来运行它。'))
 
         run_in_background(_copy, on_done=_on_done,
                           on_error=lambda e: QMessageBox.critical(self, self.lang_mgr.t('messages', 'error', default='错误'), str(e)))
+
+    def _running_plugin_host(self, plugin_name):
+        """返回正在运行的指定插件的宿主（按插件名匹配），没有则返回 None。"""
+        for host in self._node_plugin_hosts:
+            try:
+                running = host.plugin_name()
+            except Exception:
+                running = os.path.basename(getattr(host, 'plugin_path', ''))
+            if running == plugin_name:
+                return host
+        return None
+
+    def runPluginByName(self, plugin_name, quiet_success=False):
+        """运行指定插件：.js/.mjs 走 QProcess 宿主，.qss 走样式加载。"""
+        if not plugin_name:
+            return False
+        plugin_path = os.path.join(plugin_manager.PLUGINS_DIR, plugin_name)
+
+        if not plugin_manager.is_node_plugin(plugin_path):
+            def _exec():
+                return plugin_manager.execute_plugin(plugin_path)
+
+            def _on_done(res):
+                if isinstance(res, Exception):
+                    QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'), str(res))
+                    logging.exception("插件执行异常")
+                    return
+                if not quiet_success:
+                    if res[0]:
+                        QMessageBox.information(self, self.lang_mgr.t('messages', 'plugin_exec_success_title', default='插件执行成功'),
+                                                self.lang_mgr.t('messages', 'plugin_exec_success_msg', plugin=plugin_name, output=res[1],
+                                                                default=f'插件 {plugin_name} 执行成功:\n{res[1]}'))
+                    else:
+                        QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
+                                             self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=res[1],
+                                                             default=f'插件 {plugin_name} 执行失败:\n{res[1]}'))
+
+            run_in_background(_exec, on_done=_on_done,
+                              on_error=lambda e: QMessageBox.critical(self, self.lang_mgr.t('messages', 'error', default='错误'), str(e)))
+            return True
+
+        if self._running_plugin_host(plugin_name) is not None:
+            self.show_status_message(
+                self.lang_mgr.t('messages', 'plugin_running', plugin=plugin_name,
+                                default=f'插件 {plugin_name} 已在运行中'), 3000)
+            return True
+
+        # Node.js 插件：必须在 Qt 主线程启动（QProcess + 控件创建）
+        try:
+            from app.node_plugin_host import NodePluginHost
+            host = NodePluginHost(self, plugin_path)
+            self._node_plugin_hosts.append(host)
+
+            def _on_finish(success, output, started=True):
+                # started=False：宿主启动阶段失败（Node 缺失/超时）
+                if host in self._node_plugin_hosts:
+                    self._node_plugin_hosts.remove(host)
+                try:
+                    host.remove_widgets()
+                except Exception:
+                    logging.exception("清理插件控件失败")
+                if success:
+                    return
+                if started:
+                    QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
+                                         self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=output,
+                                                         default=f'插件 {plugin_name} 执行失败:\n{output}'))
+                else:
+                    # 启动阶段失败（Node 缺失/超时）：非阻塞状态栏提示，不回退到弹窗
+                    self.show_status_message(
+                        self.lang_mgr.t('messages', 'plugin_start_failed', plugin=plugin_name, output=output,
+                                        default=f'插件 {plugin_name} 无法启动：{output}'), 5000)
+
+            def _on_started():
+                self.show_status_message(
+                    self.lang_mgr.t('messages', 'plugin_started', plugin=plugin_name,
+                                    default=f'插件 {plugin_name} 已启动'), 3000)
+
+            host.set_on_finish(_on_finish)
+            host.set_on_started(_on_started)
+            host.start()
+            # 确保无文档时也能显示插件面板（否则停在欢迎页看不到控件）
+            self._refresh_central_view()
+            return True
+        except Exception as e:
+            logging.exception("启动 Node 插件失败")
+            QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
+                                 self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=str(e),
+                                                 default=f'插件 {plugin_name} 执行失败:\n{str(e)}'))
+            return False
 
     def executePlugin(self):
         """执行插件。Node.js 插件通过 QProcess 以 JSON 桥接启动（可添加 GUI 控件）。"""
@@ -1577,57 +1719,7 @@ class MainWindow(QMainWindow):
 
         if not (ok and plugin_name):
             return
-
-        plugin_path = os.path.join(plugin_manager.PLUGINS_DIR, plugin_name)
-
-        if not plugin_manager.is_node_plugin(plugin_path):
-            # 非 Node 插件（如 .qss 样式包）沿用原有逻辑
-            def _exec():
-                return plugin_manager.execute_plugin(plugin_path)
-
-            def _on_done(res):
-                if isinstance(res, Exception):
-                    QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'), str(res))
-                    logging.exception("插件执行异常")
-                    return
-                if res[0]:
-                    QMessageBox.information(self, self.lang_mgr.t('messages', 'plugin_exec_success_title', default='插件执行成功'),
-                                            self.lang_mgr.t('messages', 'plugin_exec_success_msg', plugin=plugin_name, output=res[1],
-                                                            default=f'插件 {plugin_name} 执行成功:\n{res[1]}'))
-                else:
-                    QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
-                                         self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=res[1],
-                                                         default=f'插件 {plugin_name} 执行失败:\n{res[1]}'))
-
-            run_in_background(_exec, on_done=_on_done,
-                              on_error=lambda e: QMessageBox.critical(self, self.lang_mgr.t('messages', 'error', default='错误'), str(e)))
-            return
-
-        # Node.js 插件：必须在 Qt 主线程启动（QProcess + 控件创建）
-        try:
-            from app.node_plugin_host import NodePluginHost
-            host = NodePluginHost(self, plugin_path)
-            self._node_plugin_hosts.append(host)
-
-            def _on_finish(success, output):
-                if host in self._node_plugin_hosts:
-                    self._node_plugin_hosts.remove(host)
-                if success:
-                    QMessageBox.information(self, self.lang_mgr.t('messages', 'plugin_exec_success_title', default='插件执行成功'),
-                                            self.lang_mgr.t('messages', 'plugin_exec_success_msg', plugin=plugin_name, output=output,
-                                                            default=f'插件 {plugin_name} 执行成功:\n{output}'))
-                else:
-                    QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
-                                         self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=output,
-                                                         default=f'插件 {plugin_name} 执行失败:\n{output}'))
-
-            host.set_on_finish(_on_finish)
-            host.start()
-        except Exception as e:
-            logging.exception("启动 Node 插件失败")
-            QMessageBox.critical(self, self.lang_mgr.t('messages', 'plugin_exec_failed_title', default='插件执行失败'),
-                                 self.lang_mgr.t('messages', 'plugin_exec_failed_msg', plugin=plugin_name, output=str(e),
-                                                 default=f'插件 {plugin_name} 执行失败:\n{str(e)}'))
+        self.runPluginByName(plugin_name)
 
     def stopActivePlugins(self):
         """停止所有正在运行的 Node.js 插件。"""
@@ -1675,18 +1767,81 @@ class MainWindow(QMainWindow):
     def get_editor_path(self):
         return getattr(self, 'current_file_path', '') or ''
 
-    def add_plugin_widget(self, widget):
-        """把 Node 插件创建的控件放进插件面板布局。"""
+    def add_plugin_widget(self, widget, index=None):
+        """把 Node 插件创建的控件放进插件面板布局。
+
+        index 为 None 时追加到末尾；否则插入到指定下标（不含末尾伸缩项）。
+        """
         if self.plugin_panel_container is None:
             return
-        self.plugin_panel_container.setVisible(True)
+        self._set_plugin_panel_visible(True)
+        self._ensure_plugin_panel_visible()
         # 去掉末尾的伸缩，把控件加到其前
         items = self.plugin_panel_layout.count()
         last = self.plugin_panel_layout.itemAt(items - 1) if items else None
         if last is not None and last.spacerItem() is not None:
             self.plugin_panel_layout.removeItem(last)
-        self.plugin_panel_layout.addWidget(widget)
+        if index is not None:
+            try:
+                idx = max(0, min(int(index), self.plugin_panel_layout.count()))
+                self.plugin_panel_layout.insertWidget(idx, widget)
+            except Exception:
+                self.plugin_panel_layout.addWidget(widget)
+        else:
+            self.plugin_panel_layout.addWidget(widget)
         self.plugin_panel_layout.addStretch(1)
+
+    def _set_plugin_panel_visible(self, visible):
+        """显示/隐藏插件面板，并同步调整分栏尺寸。"""
+        if getattr(self, 'plugin_panel_container', None) is None:
+            return
+        self.plugin_panel_container.setVisible(visible)
+        sizes = self.workspace.sizes()
+        if visible:
+            if len(sizes) == 2 and sizes[1] == 0:
+                total = sum(sizes) or 1200
+                self.workspace.setSizes([max(1, total - 320), 320])
+            self.workspace.setStretchFactor(1, 1)
+        else:
+            if len(sizes) == 2 and sizes[1] != 0:
+                self.workspace.setSizes([sum(sizes), 0])
+        # 无标签时切换欢迎页/工作区：插件面板可见则必须显示工作区
+        try:
+            self._refresh_central_view()
+        except Exception:
+            pass
+
+    def _ensure_plugin_panel_visible(self):
+        """确保插件面板可见（控件加入时调用）。"""
+        if getattr(self, 'plugin_panel_container', None) is None:
+            return
+        if not self.plugin_panel_container.isVisible():
+            self._set_plugin_panel_visible(True)
+
+    def togglePluginPanel(self):
+        """显示/隐藏插件面板。"""
+        if getattr(self, 'plugin_panel_container', None) is None:
+            return
+        self._set_plugin_panel_visible(not self.plugin_panel_container.isVisible())
+
+    def openPluginFolder(self):
+        """在文件管理器中打开插件目录。"""
+        try:
+            os.makedirs(plugin_manager.PLUGINS_DIR, exist_ok=True)
+            from PySide6.QtGui import QDesktopServices
+            from PySide6.QtCore import QUrl
+            ok = QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.abspath(plugin_manager.PLUGINS_DIR)))
+            if not ok:
+                self.show_status_message(
+                    self.lang_mgr.t('messages', 'plugin_open_dir_failed',
+                                    default='无法打开插件目录'), 3000)
+            return ok
+        except Exception:
+            logging.exception("打开插件目录失败")
+            self.show_status_message(
+                self.lang_mgr.t('messages', 'plugin_open_dir_failed',
+                                default='无法打开插件目录'), 3000)
+            return False
 
     def clear_plugin_panel(self):
         """清空插件面板中的所有控件。"""
@@ -1799,6 +1954,15 @@ class MainWindow(QMainWindow):
         logging.info("打开插件管理对话框")
         dialog = PluginManagementDialog(self)
         dialog.exec()
+        dialog.deleteLater()
+
+    def openPluginManager(self):
+        """打开设置页并定位到插件页（设置以标签页形式嵌入主窗口）。"""
+        try:
+            self._open_settings_page(page='plugin')
+        except Exception:
+            logging.exception("打开插件设置页失败")
+            self.managePlugins()
 
     def showPluginHelp(self):
         """显示插件帮助"""

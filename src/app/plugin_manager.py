@@ -70,6 +70,94 @@ def is_supported_plugin(path: str) -> bool:
     return path.lower().endswith(SUPPORTED_PLUGIN_EXTS) if path else False
 
 
+def plugin_display_name(filename: str) -> str:
+    """返回插件的显示名（优先读取文件头部 `@name` 元数据，读不到时回退为去扩展名的文件名）。"""
+    name = os.path.basename(str(filename or ''))
+    stem = os.path.splitext(name)[0]
+    path = os.path.join(PLUGINS_DIR, name)
+    try:
+        with open(path, 'r', encoding='utf-8', errors='replace') as f:
+            head = f.read(4096)
+        import re as _re
+        m = _re.search(r'(?m)^[ \t]*(?:(?://|#|/\*|\*|<!--)[ \t]*)?@name[ \t]+(.+?)[ \t]*(?:\*/|-->)?[ \t]*$', head)
+        if m:
+            display = m.group(1).strip()
+            if 0 < len(display) <= 80:
+                return display
+    except Exception:
+        pass
+    return stem
+
+
+def plugin_permissions(filename: str) -> List[str]:
+    """返回插件在文件头部声明的 @permission 权限列表（.qss 或读取失败时返回空列表）。"""
+    name = os.path.basename(str(filename or ''))
+    path = os.path.join(PLUGINS_DIR, name)
+    if not is_node_plugin(path):
+        return []
+    try:
+        from app.node_plugin_host import parse_permissions
+        return sorted(parse_permissions(path))
+    except Exception as e:
+        logger.warning('读取插件权限失败 %s: %s', name, e)
+        return []
+
+
+def plugin_source(filename: str):
+    """读取插件文件内容（读不到时返回 None）。"""
+    name = os.path.basename(str(filename or ''))
+    path = os.path.join(PLUGINS_DIR, name)
+    try:
+        with open(path, 'r', encoding='utf-8', errors='replace') as f:
+            return f.read()
+    except Exception:
+        return None
+
+
+def plugin_required_permissions(filename: str, source: str = None) -> List[str]:
+    """根据插件源码实际调用的桥接方法，推导其需要的权限（用于运行前提示）。
+
+    在「文件头部声明的权限」基础上，扫描 `yunmo.<method>(` 调用，再经主进程的
+    权限映射表推导；返回值总是包含声明权限（保证只多报不少报）。
+    """
+    name = os.path.basename(str(filename or ''))
+    path = os.path.join(PLUGINS_DIR, name)
+    if not is_node_plugin(path):
+        return []
+    needed = set()
+    try:
+        from app.node_plugin_host import _METHOD_PERMISSIONS
+    except Exception:
+        _METHOD_PERMISSIONS = {}
+    try:
+        if source is None:
+            source = plugin_source(name)
+        if source:
+            import re as _re
+            for m in _re.finditer(r'yunmo\.([A-Za-z_]\w*)\s*\(', source):
+                perm = _METHOD_PERMISSIONS.get(m.group(1))
+                if perm:
+                    needed.add(perm)
+    except Exception as e:
+        logger.warning('推导插件所需权限失败 %s: %s', name, e)
+    try:
+        needed |= set(plugin_permissions(filename))
+    except Exception:
+        pass
+    return sorted(needed)
+
+
+def remove_plugin_file(filename: str) -> None:
+    """删除插件目录中的指定插件文件，并同步移除已加载记录。"""
+    name = os.path.basename(str(filename or ''))
+    if not name:
+        raise ValueError('无效的插件名')
+    path = os.path.join(PLUGINS_DIR, name)
+    os.remove(path)
+    if is_supported_plugin(name):
+        remove_loaded_plugin(name)
+
+
 def add_loaded_plugin(filename: str) -> None:
     loaded = config_manager.get('loaded_plugins', []) or []
     if filename not in loaded:
@@ -137,6 +225,10 @@ def execute_plugin(plugin_path: str) -> (bool, str):
         if not os.path.exists(plugin_path):
             return False, _ui_t('messages', 'plugin_file_not_exist', default='插件文件不存在')
         name = os.path.basename(plugin_path)
+        if not is_supported_plugin(plugin_path):
+            ext = os.path.splitext(name)[1]
+            logger.warning('不支持的插件类型: %s', ext)
+            return False, _ui_t('messages', 'plugin_unsupported_type', ext=ext, default=f'不支持的插件类型：{ext}')
         if is_node_plugin(plugin_path):
             # Node.js 插件：复制到插件目录后标记成功后，由 GUI 宿主启动
             dest = os.path.join(PLUGINS_DIR, name)
@@ -150,10 +242,6 @@ def execute_plugin(plugin_path: str) -> (bool, str):
                     return False, _ui_t('messages', 'plugin_copy_failed', error=str(e), default=f'复制插件失败: {e}')
             add_loaded_plugin(name)
             return None, os.path.abspath(dest)
-        if not is_supported_plugin(plugin_path):
-            ext = os.path.splitext(name)[1]
-            logger.warning('不支持的插件类型: %s', ext)
-            return False, _ui_t('messages', 'plugin_unsupported_type', ext=ext, default=f'不支持的插件类型：{ext}')
         # .qss 样式插件（原有逻辑）
         if not fname_is_qss(name):
             return False, _ui_t('messages', 'plugin_unsupported_type', ext=os.path.splitext(name)[1], default=f'不支持的插件类型：{os.path.splitext(name)[1]}')

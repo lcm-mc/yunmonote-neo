@@ -37,12 +37,18 @@ class PluginManagementDialog(QDialog):
 
     def initUI(self):
         self.setWindowTitle(self.lang_mgr.t('dialogs','plugin_management', default='插件管理'))
-        self.resize(500, 400)
+        self.resize(560, 420)
 
         layout = QVBoxLayout()
 
+        hint = QLabel(self.lang_mgr.t('messages', 'plugin_manager_hint', default='插件目录中的文件（双击运行 Node.js 插件）：'))
+        hint.setWordWrap(True)
+        layout.addWidget(hint)
+
         #  插件列表
         self.plugin_list = QListWidget()
+        self.plugin_list.setAlternatingRowColors(True)
+        self.plugin_list.itemDoubleClicked.connect(self._on_item_double_clicked)
         self.refreshPluginList()
         layout.addWidget(self.plugin_list)# 你的胆子真是肥嘟嘟的
 
@@ -53,6 +59,14 @@ class PluginManagementDialog(QDialog):
         self.refresh_btn = QPushButton(self.lang_mgr.t('dialogs','refresh', default='刷新'))
         self.refresh_btn.clicked.connect(self.refreshPluginList)
         button_layout.addWidget(self.refresh_btn)
+
+        self.run_btn = QPushButton(self.lang_mgr.t('plugins','run_btn', default='运行'))
+        self.run_btn.clicked.connect(self.runSelectedPlugin)
+        button_layout.addWidget(self.run_btn)
+
+        self.open_dir_btn = QPushButton(self.lang_mgr.t('plugins','open_dir', default='打开插件目录'))
+        self.open_dir_btn.clicked.connect(self.openPluginFolder)
+        button_layout.addWidget(self.open_dir_btn)
 
         self.delete_btn = QPushButton(self.lang_mgr.t('dialogs','delete', default='删除'))
         self.delete_btn.clicked.connect(self.deleteSelectedPlugin)
@@ -65,6 +79,35 @@ class PluginManagementDialog(QDialog):
         layout.addLayout(button_layout)
         self.setLayout(layout)
 
+    def _type_of(self, name):
+        if plugin_manager.is_node_plugin(name):
+            return self.lang_mgr.t('plugins', 'type_node', default='Node.js')
+        return self.lang_mgr.t('plugins', 'type_qss', default='样式')
+
+    def _perm_label(self, perm):
+        return self.lang_mgr.t('plugins', 'perm_' + str(perm), default=str(perm))
+
+    def _populate(self, names):
+        self.plugin_list.clear()
+        for name in names:
+            disp = name
+            try:
+                disp = plugin_manager.plugin_display_name(name)
+            except Exception:
+                pass
+            perms = []
+            try:
+                perms = plugin_manager.plugin_permissions(name)
+            except Exception:
+                perms = []
+            perm_text = ', '.join(self._perm_label(p) for p in perms) if perms else self.lang_mgr.t('plugins', 'perms_none', default='无')
+            item = QListWidgetItem()
+            item.setData(Qt.ItemDataRole.UserRole, name)
+            item.setText(f"{disp}  [{self._type_of(name)}]")
+            item.setToolTip(self.lang_mgr.t('plugins', 'name_list',
+                                            name=disp, file=name, perms=perm_text, default=f'{disp}\n文件: {name}\n权限: {perm_text}'))
+            self.plugin_list.addItem(item)
+
     def refreshPluginList(self):
         """刷新插件列表（后台读取以避免阻塞）。"""
         self.plugin_list.clear()
@@ -74,11 +117,74 @@ class PluginManagementDialog(QDialog):
 
         def _on_done(res):
             try:
-                self.plugin_list.addItems(res)
+                self._populate(res)
             except Exception:
                 logging.exception("更新插件列表失败")
 
         run_in_background(_get, on_done=_on_done, on_error=lambda e: logging.error(f"获取插件列表异常: {e}"))
+
+    def _selected_plugin_name(self):
+        item = self.plugin_list.currentItem()
+        if item is None:
+            return None
+        return item.data(Qt.ItemDataRole.UserRole)
+
+    def _on_item_double_clicked(self, item):
+        name = item.data(Qt.ItemDataRole.UserRole)
+        if not name:
+            return
+        self._run_plugin(name)
+
+    def _run_plugin(self, name):
+        parent = self.parent_window
+        if parent is None or not hasattr(parent, 'runPluginByName'):
+            QMessageBox.information(self, self.lang_mgr.t('messages', 'info', default='提示'),
+                                    self.lang_mgr.t('plugins', 'need_run_from_main', default='请在主窗口中运行插件'))
+            return
+        if plugin_manager.is_node_plugin(name):
+            perms = plugin_manager.plugin_required_permissions(name)
+            if perms:
+                perm_text = ', '.join(self._perm_label(p) for p in perms)
+                replied = self._warn_high_permissions(name, perms, perm_text)
+                if not replied:
+                    return
+        parent.runPluginByName(name)
+
+    def _warn_high_permissions(self, name, perms, perm_text):
+        """高风险权限（exec / filesystem / open）运行前二次确认；其余权限不打断。"""
+        from app.node_plugin_host import HIGH_RISK_PERMISSIONS
+        risky = [p for p in perms if p in HIGH_RISK_PERMISSIONS]
+        if not risky:
+            return True
+        risky_text = ', '.join(self._perm_label(p) for p in risky)
+        reply = QMessageBox.warning(
+            self, self.lang_mgr.t('messages', 'confirm', default='确认运行'),
+            self.lang_mgr.t('plugins', 'confirm_high_risk_run', name=name, perms=risky_text,
+                            default=f'插件 {name} 请求高风险权限：{risky_text}\n'
+                                    '它会执行外部命令或访问本地文件，请确认来源可信后再运行。'),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.No)
+        return reply == QMessageBox.StandardButton.Yes
+
+    def runSelectedPlugin(self):
+        name = self._selected_plugin_name()
+        if not name:
+            QMessageBox.warning(self, self.lang_mgr.t('messages', 'warning', default='警告'),
+                                self.lang_mgr.t('messages', 'select_plugin_first', default='请先选择插件'))
+            return
+        self._run_plugin(name)
+
+    def openPluginFolder(self):
+        parent = self.parent_window
+        if parent is not None and hasattr(parent, 'openPluginFolder'):
+            parent.openPluginFolder()
+            return
+        try:
+            os.makedirs(plugin_manager.PLUGINS_DIR, exist_ok=True)
+            from PySide6.QtGui import QDesktopServices
+            QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.abspath(plugin_manager.PLUGINS_DIR)))
+        except Exception:
+            logging.exception("打开插件目录失败")
 
     def deleteSelectedPlugin(self):
         """删除选中的插件"""
@@ -89,7 +195,7 @@ class PluginManagementDialog(QDialog):
             return
 
         for item in selected_items:
-            plugin_name = item.text()
+            plugin_name = item.data(Qt.ItemDataRole.UserRole) or item.text()
             reply = QMessageBox.question(
                 self, self.lang_mgr.t('messages','confirm', default='确认删除'), self.lang_mgr.t('dialogs','confirm_delete_plugin', plugin=plugin_name, default=f'确定要删除插件 {plugin_name} 吗？'),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No
