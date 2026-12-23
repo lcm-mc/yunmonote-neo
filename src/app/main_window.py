@@ -1728,44 +1728,72 @@ class MainWindow(QMainWindow):
                 host.stop()
             except Exception:
                 logging.exception("停止插件失败")
+            try:
+                host.remove_widgets()
+            except Exception:
+                logging.exception("清理插件控件失败")
         self._node_plugin_hosts.clear()
 
     # ---- NodePluginHost 控制器接口 --------------------------------------
-    def get_editor_text(self):
-        if self.text_edit:
+    def _plugin_editor(self):
+        """当前活动编辑器（优先活动标签页，退化到兜底编辑器）。
+
+        不用 self.text_edit：未打开文档时它指向未挂载到标签页的兜底编辑器，
+        或标签关闭后可能成为已销毁对象——插件读写会静默失效/抛 RuntimeError。
+        """
+        ed = self.get_current_editor()
+        if ed is None:
+            ed = getattr(self, 'text_edit', None)
+        # 已销毁的 C++ 对象
+        if ed is not None:
             try:
-                return self.text_edit.toPlainText()
+                ed.toPlainText()
+            except (RuntimeError, AttributeError):
+                return None
+        return ed
+
+    def get_editor_text(self):
+        ed = self._plugin_editor()
+        if ed:
+            try:
+                return ed.toPlainText()
             except Exception:
                 return ''
         return ''
 
     def set_editor_text(self, text:str):
-        if self.text_edit:
-            self.text_edit.setPlainText(text)
+        ed = self._plugin_editor()
+        if ed:
+            ed.setPlainText(text)
 
     def get_selected_text(self):
-        if self.text_edit:
+        ed = self._plugin_editor()
+        if ed:
             try:
-                return self.text_edit.textCursor().selectedText()
+                return ed.textCursor().selectedText()
             except Exception:
                 return ''
         return ''
 
     def replace_selected_text(self, text:str):
-        if self.text_edit:
-            cursor = self.text_edit.textCursor()
+        ed = self._plugin_editor()
+        if ed:
+            cursor = ed.textCursor()
             if cursor.hasSelection():
                 cursor.insertText(text)
-                self.text_edit.setTextCursor(cursor)
+                ed.setTextCursor(cursor)
 
     def insert_text(self, text:str):
-        if self.text_edit:
-            cursor = self.text_edit.textCursor()
+        ed = self._plugin_editor()
+        if ed:
+            cursor = ed.textCursor()
             cursor.insertText(text)
-            self.text_edit.setTextCursor(cursor)
+            ed.setTextCursor(cursor)
 
     def get_editor_path(self):
-        return getattr(self, 'current_file_path', '') or ''
+        ed = self._plugin_editor()
+        path = getattr(ed, 'current_file_path', '') if ed is not None else ''
+        return path or getattr(self, 'current_file_path', '') or ''
 
     def add_plugin_widget(self, widget, index=None):
         """把 Node 插件创建的控件放进插件面板布局。
@@ -1774,8 +1802,10 @@ class MainWindow(QMainWindow):
         """
         if self.plugin_panel_container is None:
             return
-        self._set_plugin_panel_visible(True)
-        self._ensure_plugin_panel_visible()
+        # 只在不可见时才切换（面板已可见时 setVisible(True) 会重置分栏宽度，
+        # 平台或用户调整过的宽度会被恢复到默认 320，配合插件每次添加控件尤其明显）。
+        if not self.plugin_panel_container.isVisible():
+            self._set_plugin_panel_visible(True)
         # 去掉末尾的伸缩，把控件加到其前
         items = self.plugin_panel_layout.count()
         last = self.plugin_panel_layout.itemAt(items - 1) if items else None
@@ -1863,32 +1893,36 @@ class MainWindow(QMainWindow):
 
     def get_cursor_position(self):
         """返回 (block, column)，块序从 0 开始。"""
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return 0, 0
-        c = self.text_edit.textCursor()
+        c = ed.textCursor()
         return c.blockNumber(), c.positionInBlock()
 
     def set_cursor_position(self, block, column):
         """将光标移动到指定的 (block, column)。"""
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return
-        c = self.text_edit.textCursor()
-        doc = self.text_edit.document()
+        c = ed.textCursor()
+        doc = ed.document()
         if block < 0 or block >= doc.blockCount():
             return
         target = doc.findBlockByNumber(block)
         block_len = len(target.text())
         col = max(0, min(int(column), block_len))
         c.setPosition(target.position() + col)
-        self.text_edit.setTextCursor(c)
+        ed.setTextCursor(c)
 
     def get_block_count(self):
-        return self.text_edit.document().blockCount() if self.text_edit else 0
+        ed = self._plugin_editor()
+        return ed.document().blockCount() if ed else 0
 
     def get_line_text(self, line):
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return ''
-        doc = self.text_edit.document()
+        doc = ed.document()
         if line < 0 or line >= doc.blockCount():
             return ''
         return doc.findBlockByNumber(int(line)).text()
@@ -1896,45 +1930,51 @@ class MainWindow(QMainWindow):
     # ---- 编辑器增强（供插件桥调用） --------------------------------------
     def set_selection(self, start, end):
         """把 [start, end) 设为选区。"""
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return
-        cursor = self.text_edit.textCursor()
+        cursor = ed.textCursor()
         cursor.setPosition(max(0, int(start)))
         cursor.setPosition(max(0, int(end)), QTextCursor.MoveMode.KeepAnchor)
-        self.text_edit.setTextCursor(cursor)
+        ed.setTextCursor(cursor)
 
     def get_selection(self):
         """返回 (start, end, text)。"""
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return 0, 0, ''
-        cursor = self.text_edit.textCursor()
+        cursor = ed.textCursor()
         start = cursor.selectionStart()
         end = cursor.selectionEnd()
         return start, end, cursor.selectedText()
 
     def insert_text_at(self, position:int, text:str):
         """在指定文档位置插入文本。"""
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return
-        cursor = self.text_edit.textCursor()
+        cursor = ed.textCursor()
         cursor.setPosition(int(position))
         cursor.insertText(str(text))
-        self.text_edit.setTextCursor(cursor)
+        ed.setTextCursor(cursor)
 
     def get_character_count(self):
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return 0
-        return len(self.text_edit.toPlainText())
+        return len(ed.toPlainText())
 
     def get_document_modified(self):
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return False
-        return self.text_edit.document().isModified()
+        return ed.document().isModified()
 
     def set_document_modified(self, modified:bool):
-        if not self.text_edit:
+        ed = self._plugin_editor()
+        if not ed:
             return False
-        self.text_edit.document().setModified(bool(modified))
+        ed.document().setModified(bool(modified))
         return True
 
     def get_current_file_format(self):

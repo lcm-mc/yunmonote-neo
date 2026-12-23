@@ -97,7 +97,7 @@ class PluginManagementDialog(QDialog):
                 pass
             perms = []
             try:
-                perms = plugin_manager.plugin_permissions(name)
+                perms = plugin_manager.plugin_required_permissions(name)
             except Exception:
                 perms = []
             perm_text = ', '.join(self._perm_label(p) for p in perms) if perms else self.lang_mgr.t('plugins', 'perms_none', default='无')
@@ -137,18 +137,32 @@ class PluginManagementDialog(QDialog):
 
     def _run_plugin(self, name):
         parent = self.parent_window
-        if parent is None or not hasattr(parent, 'runPluginByName'):
-            QMessageBox.information(self, self.lang_mgr.t('messages', 'info', default='提示'),
-                                    self.lang_mgr.t('plugins', 'need_run_from_main', default='请在主窗口中运行插件'))
-            return
         if plugin_manager.is_node_plugin(name):
             perms = plugin_manager.plugin_required_permissions(name)
             if perms:
                 perm_text = ', '.join(self._perm_label(p) for p in perms)
-                replied = self._warn_high_permissions(name, perms, perm_text)
-                if not replied:
+                if not self._warn_high_permissions(name, perms, perm_text):
                     return
+        if parent is None or not hasattr(parent, 'runPluginByName'):
+            from app.node_plugin_host import NodePluginHost
+            host = NodePluginHost(None, os.path.join(plugin_manager.PLUGINS_DIR, name))
+            old = getattr(self, '_standalone_host', None)
+            if old is not None:
+                try:
+                    old.stop()
+                except Exception:
+                    pass
+            self._standalone_host = host
+            host.start(on_finish=self._on_standalone_finish,
+                       on_started=lambda: logging.info("独立插件宿主已启动: %s", name))
+            return
         parent.runPluginByName(name)
+
+    def _on_standalone_finish(self, success, output, started=True):
+        if not success:
+            QMessageBox.warning(self, self.lang_mgr.t('messages', 'warning', default='警告'),
+                                str(output or self.lang_mgr.t('messages', 'plugin_start_failed',
+                                                              plugin='', output='', default=str(output))))
 
     def _warn_high_permissions(self, name, perms, perm_text):
         """高风险权限（exec / filesystem / open）运行前二次确认；其余权限不打断。"""

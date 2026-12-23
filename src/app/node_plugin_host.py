@@ -37,11 +37,21 @@ import shutil
 import sys
 import threading
 
-from PySide6.QtCore import QObject, QProcess, QProcessEnvironment
-from PySide6.QtWidgets import (
-    QPushButton, QLabel, QLineEdit, QPlainTextEdit,
-    QCheckBox, QComboBox, QSpinBox, QListWidget, QTextEdit,
-)
+# Qt 依赖延迟导入：模块在无 Qt 运行时（例如插件管理器只做权限扫描）也应可导入。
+try:  # pragma: no cover - 取决于运行环境
+    from PySide6.QtCore import QObject, QProcess, QProcessEnvironment
+    from PySide6.QtWidgets import (
+        QPushButton, QLabel, QLineEdit, QPlainTextEdit,
+        QCheckBox, QComboBox, QSpinBox, QListWidget, QTextEdit,
+    )
+    _QT_IMPORT_ERROR = None
+except ImportError as _exc:  # pragma: no cover
+    QObject = object
+    QProcess = None
+    QProcessEnvironment = None
+    QPushButton = QLabel = QLineEdit = QPlainTextEdit = None
+    QCheckBox = QComboBox = QSpinBox = QListWidget = QTextEdit = None
+    _QT_IMPORT_ERROR = _exc
 
 logger = logging.getLogger(__name__)
 
@@ -168,15 +178,7 @@ HIGH_RISK_PERMISSIONS = frozenset({'exec', 'filesystem', 'open'})
 
 
 def parse_permissions(plugin_path):
-    """解析插件文件头部的 `@permission <name>` 声明。
-
-    要求各权限以 `@permission` 开头且后面紧跟一个受支持的权限名，
-    例如：
-        // @permission clipboard
-        // @permission exec
-    未知或拼写错误的权限名会被忽略并给出 warning。
-    返回已授权的权限集合（set of str）。
-    """
+    """解析插件文件头部 `@permission` 声明所需的权限（不依赖 Qt）。"""
     granted = set()
     try:
         with open(plugin_path, 'r', encoding='utf-8', errors='replace') as f:
@@ -186,8 +188,6 @@ def parse_permissions(plugin_path):
         return granted
 
     import re as _re
-    # 权限声明必须出现在行首（可带 // / # / /* / * / <!-- 等注释前缀与空白），
-    # 避免插件正文/字符串里顺带提及 "@permission exec" 就被误授予（fail-open）。
     _perm_re = _re.compile(
         r'(?m)^[ \t]*(?:(?://|#|/\*|\*|<!--)[ \t]*)?@permission[ \t]+([A-Za-z_][\w]*)'
     )
@@ -214,6 +214,19 @@ def _ui_t(*keys, default=None, **kwargs):
 def _short_permission(perm):
     """返回权限的显示名（缺失时回退为权限名本身）。"""
     return _ui_t('plugins', 'perm_' + str(perm), default=str(perm))
+
+
+def infer_permissions_from_source(source):
+    """仅根据源码文本推导插件需要的权限（不依赖 Qt，可供插件管理器单独使用）。"""
+    needed = set()
+    if not source:
+        return needed
+    import re as _re
+    for m in _re.finditer(r'yunmo\.([A-Za-z_]\w*)\s*\(', source):
+        perm = _METHOD_PERMISSIONS.get(m.group(1))
+        if perm:
+            needed.add(perm)
+    return needed
 
 
 def _locate_node():
@@ -311,8 +324,10 @@ class NodePluginHost(QObject):
         self._permissions = parse_permissions(self.plugin_path)
 
     # -- 启动 / 停止 -------------------------------------------------------
-    def start(self):
+    def start(self, on_finish=None, on_started=None):
         """启动 node 子进程，加载插件。"""
+        self._on_finish_cb = on_finish
+        self._on_started_cb = on_started
         node = _locate_node()
         if not node:
             self._fail(_ui_t(
@@ -347,6 +362,7 @@ class NodePluginHost(QObject):
                 self._on_started_cb()
             except Exception:
                 logger.exception("插件启动回调执行失败")
+
     def stop(self):
         """停止插件进程并释放桥接资源。
 
@@ -817,13 +833,9 @@ class NodePluginHost(QObject):
         fn = getattr(self.controller, 'clear_plugin_panel', None)
         if fn is None:
             return False
-        # 清掉面板里本宿主创建的所有控件
-        for h, w in list(self._widgets.items()):
-            try:
-                w.setParent(None)
-            except Exception:
-                pass
-        self._widgets.clear()
+        # 清掉面板里本宿主创建的所有控件（用 remove_widgets 做 setParent(None)+deleteLater，
+        # 避免只 setParent(None) 导致 C++ 对象泄漏）
+        self.remove_widgets()
         fn()
         return True
 

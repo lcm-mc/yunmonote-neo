@@ -220,6 +220,7 @@ class SettingsDialog(QDialog):
         return True
 
     def populate_nav(self):
+        self.nav.clear()
         names = [
             self._t_theme(),
             self._t_font(),
